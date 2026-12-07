@@ -1,0 +1,15 @@
+# Theme: Tokyo Night. Overrides only what differs from tokens.toml (the default, `mono`).
+[color]
+desktop      = "#16161e"
+bar          = "#1a1b26"
+surface      = "#1f2335"
+surface_dim  = "#1a1b26"
+hover        = "#292e42"
+pressed      = "#33395b"
+border       = "#292e42"
+focus        = "#3b4261"
+text         = "#c0caf5"
+text_muted   = "#a9b1d6"
+text_dim     = "#787c99"
+selection    = "#33467c"
+handle       = "#545c7e"

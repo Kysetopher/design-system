@@ -13,14 +13,39 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOKENS = os.path.join(HERE, "tokens.toml")
 
 
-def load_tokens():
+DEFAULT_THEME = "mono"  # = tokens.toml as written
+THEMES_DIR = os.path.join(HERE, "themes")
+# The system-wide choice: one word, written by `ui-theme`. UI_THEME overrides it (testing).
+THEME_FILE = os.path.expanduser("~/.config/ui/theme")
+
+
+def list_themes():
+    names = sorted(f[:-5] for f in os.listdir(THEMES_DIR) if f.endswith(".toml"))
+    return [DEFAULT_THEME] + names
+
+
+def active_theme():
+    name = os.environ.get("UI_THEME")
+    if not name and os.path.exists(THEME_FILE):
+        name = open(THEME_FILE).read().strip()
+    return name if name in list_themes() else DEFAULT_THEME
+
+
+def load_tokens(theme=None):
+    """tokens.toml, with the theme's overrides merged in (None = the active system theme)."""
+    theme = theme or active_theme()
     with open(TOKENS, "rb") as f:
-        return tomllib.load(f)
+        tokens = tomllib.load(f)
+    if theme != DEFAULT_THEME:
+        with open(os.path.join(THEMES_DIR, f"{theme}.toml"), "rb") as f:
+            for section, values in tomllib.load(f).items():
+                tokens[section].update(values)
+    return tokens
 
 
-def load_vars():
+def load_vars(theme=None):
     v = {}
-    for section, values in load_tokens().items():
+    for section, values in load_tokens(theme).items():
         for key, value in values.items():
             name = f"{section}_{key}"
             v[name] = str(value)
@@ -34,16 +59,20 @@ def load_vars():
     return v
 
 
-def theme_css():
-    t = load_tokens()
+def color_vars(t):
+    """Every colour custom property for one theme: base, semantic aliases, status."""
     kebab = lambda s: s.replace("_", "-")
+    out = [(f"--color-{kebab(k)}", val) for k, val in t["color"].items()]
+    out += [(f"--color-{kebab(k)}", t["color"][ref]) for k, ref in t["semantic"].items()]
+    out += [(f"--color-{kebab(k)}", val) for k, val in t["status"].items()]
+    return out
+
+
+def theme_css():
+    """Tailwind v4 theme: the default theme in @theme, plus one :root[data-theme=...] block per other theme."""
+    t = load_tokens(DEFAULT_THEME)
     lines = ["@theme {"]
-    for k, val in t["color"].items():
-        lines.append(f"  --color-{kebab(k)}: {val};")
-    for k, ref in t["semantic"].items():
-        lines.append(f"  --color-{kebab(k)}: {t['color'][ref]};")
-    for k, val in t["status"].items():
-        lines.append(f"  --color-{kebab(k)}: {val};")
+    lines += [f"  {k}: {v};" for k, v in color_vars(t)]
     f, lay, tabs = t["font"], t["layout"], t["tabs"]
     r = lay["control_radius"]
     lines += [
@@ -65,6 +94,12 @@ def theme_css():
         f"  --border-width-window: {lay['border']}px;",
         "}",
     ]
+    for name in list_themes()[1:]:
+        lines += ["", f':root[data-theme="{name}"] {{']
+        if name == "light":
+            lines.append("  color-scheme: light;")
+        lines += [f"  {k}: {v};" for k, v in color_vars(load_tokens(name))]
+        lines.append("}")
     return "\n".join(lines) + "\n"
 
 

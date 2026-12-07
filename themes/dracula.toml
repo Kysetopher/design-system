@@ -1,0 +1,15 @@
+# Theme: Dracula. Overrides only what differs from tokens.toml (the default, `mono`).
+[color]
+desktop      = "#191a21"
+bar          = "#21222c"
+surface      = "#282a36"
+surface_dim  = "#21222c"
+hover        = "#343746"
+pressed      = "#3d4054"
+border       = "#44475a"
+focus        = "#6272a4"
+text         = "#f8f8f2"
+text_muted   = "#c0c3d6"
+text_dim     = "#8e92ad"
+selection    = "#44475a"
+handle       = "#6272a4"

@@ -1,0 +1,15 @@
+# Theme: Catppuccin Mocha. Overrides only what differs from tokens.toml (the default, `mono`).
+[color]
+desktop      = "#11111b"
+bar          = "#181825"
+surface      = "#1e1e2e"
+surface_dim  = "#181825"
+hover        = "#313244"
+pressed      = "#45475a"
+border       = "#313244"
+focus        = "#585b70"
+text         = "#cdd6f4"
+text_muted   = "#a6adc8"
+text_dim     = "#7f849c"
+selection    = "#45475a"
+handle       = "#6c7086"

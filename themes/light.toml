@@ -1,0 +1,15 @@
+# Theme: Light, monochrome. Overrides only what differs from tokens.toml (the default, `mono`).
+[color]
+desktop      = "#f4f4f5"
+bar          = "#ececee"
+surface      = "#ffffff"
+surface_dim  = "#f1f1f3"
+hover        = "#e4e4e7"
+pressed      = "#d4d4d8"
+border       = "#d4d4d8"
+focus        = "#a1a1aa"
+text         = "#18181b"
+text_muted   = "#52525b"
+text_dim     = "#71717a"
+selection    = "#d4d4d8"
+handle       = "#a1a1aa"

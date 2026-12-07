@@ -1,0 +1,15 @@
+# Theme: Nord. Overrides only what differs from tokens.toml (the default, `mono`).
+[color]
+desktop      = "#242933"
+bar          = "#2b303b"
+surface      = "#2e3440"
+surface_dim  = "#292e39"
+hover        = "#3b4252"
+pressed      = "#434c5e"
+border       = "#3b4252"
+focus        = "#4c566a"
+text         = "#eceff4"
+text_muted   = "#d8dee9"
+text_dim     = "#a3adc2"
+selection    = "#434c5e"
+handle       = "#4c566a"
