@@ -40,8 +40,17 @@ def theme_css():
     lines = ["@theme {"]
     for k, val in t["color"].items():
         lines.append(f"  --color-{kebab(k)}: {val};")
+    for k, ref in t["semantic"].items():
+        lines.append(f"  --color-{kebab(k)}: {t['color'][ref]};")
+    for k, val in t["status"].items():
+        lines.append(f"  --color-{kebab(k)}: {val};")
     f, lay, tabs = t["font"], t["layout"], t["tabs"]
+    r = lay["control_radius"]
     lines += [
+        f"  --radius-sm: {r}px;",
+        f"  --radius-md: {r}px;",
+        f"  --radius-lg: {r}px;",
+        f"  --radius-xl: {r}px;",
         f'  --font-sans: "{f["ui"]}", ui-sans-serif, system-ui, sans-serif;',
         f'  --font-mono: "{f["mono"]}", ui-monospace, monospace;',
         f'  --font-icons: "{f["icons"]}";',

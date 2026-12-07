@@ -31,6 +31,7 @@ tab_height    = 28
 gap           = 0      # space between windows and around the screen edge
 border        = 1      # window border width
 window_radius = 0      # window corner rounding
+control_radius = 0     # buttons, inputs, cards in apps
 menu_radius   = 8
 menu_width    = 26     # characters
 prompt_width  = 80     # characters
@@ -49,3 +50,33 @@ handle    = 5      # half-width of the grab zone between windows (px)
 
 [motion]
 speed = 2.5   # Hyprland animation speed (lower = faster); menus never animate
+
+# Semantic names the React apps (shadcn-style utilities) use: each points at a [color] key above.
+# Elevation ladder, darkest to lightest: background < muted < card < secondary/popover < accent.
+[semantic]
+background             = "desktop"
+foreground             = "text"
+muted                  = "bar"
+muted_foreground       = "text_muted"
+card                   = "surface_dim"
+card_foreground        = "text"
+secondary              = "surface"
+secondary_foreground   = "text"
+popover                = "surface"
+popover_foreground     = "text"
+accent                 = "hover"
+accent_foreground      = "text"
+primary                = "text"      # monochrome: the "accent" is near-white, not a hue
+primary_foreground     = "desktop"
+border                 = "border"
+input                  = "border"
+ring                   = "focus"
+destructive_foreground = "text"
+
+# Functional status colours: muted, used only to carry meaning (never decoration).
+[status]
+good        = "#4ade80"
+warn        = "#e3b341"
+bad         = "#e06c75"
+info        = "#7aa2f7"
+destructive = "#8c2f39"
