@@ -14,3 +14,9 @@ Edit `tokens.toml`, then run `ui-build` (desktop) and `python3 tokens.py` (apps)
 `~/.config/ui/theme`, set with `ui-theme <name>` (in `~/system`), which regenerates the desktop. Web apps get every
 theme in `dist/theme.css` (`:root[data-theme="nord"] {…}`) and follow the active one with
 `followSystemTheme(getName)` from `@chris/tokens/runtime`.
+
+## Updating the apps
+The apps pin this repo **by commit**: `"@chris/tokens": "https://github.com/Kysetopher/design-system/archive/<commit>.tar.gz"`.
+After pushing a change: put the new commit in each app's package.json, `npm install`, commit, then refresh the app's
+Nix `npmDeps.hash` (`~/system/nixos/pkgs/<app>`; the failed build prints it) and `sudo nixos-rebuild switch`.
+`npm update` does not move a pinned tarball. Keep this repo **public**: Nix fetches the tarball without credentials.
