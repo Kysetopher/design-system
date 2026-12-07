@@ -1,0 +1,51 @@
+# Design tokens — the single source of truth for the desktop's look.
+# Edit, then run `ui-build` to regenerate every app's theme and reload.
+
+[color]
+desktop      = "#0b0b0c"   # behind windows
+bar          = "#0f0f10"   # top bar, menus
+surface      = "#1e1e21"   # window/terminal background, active tab
+surface_dim  = "#141416"   # inactive tabs
+hover        = "#26262a"   # hovered controls
+pressed      = "#2f2f34"   # pressed controls
+border       = "#27272a"   # hairlines, inactive window border
+focus        = "#3f3f46"   # focused (non-tab) window border
+text         = "#f4f4f5"   # primary text
+text_muted   = "#a1a1aa"   # secondary text, idle icons
+text_dim     = "#8b8b94"   # inactive tab titles
+selection    = "#3f3f46"
+handle       = "#71717a"   # resize handle between windows (on hover)
+
+[font]
+ui         = "Inter"
+mono       = "DejaVu Sans Mono"
+icons      = "lucide"
+size_bar   = 13
+size_tab   = 12
+size_menu  = 12
+size_mono  = 11
+
+[layout]
+bar_height    = 28
+tab_height    = 28
+gap           = 0      # space between windows and around the screen edge
+border        = 1      # window border width
+window_radius = 0      # window corner rounding
+menu_radius   = 8
+menu_width    = 26     # characters
+prompt_width  = 80     # characters
+term_padding  = 0      # space between terminal text and its edge
+sidebar_width  = 38     # Claude terminal's sidebar, percent of the terminal's tile
+notify_image_w = 120   # notification picture (cropped to fill, flush left)
+notify_image_h = 84    # = notification height for picture notifications
+notify_gutter  = 14    # space between picture and text
+
+[tabs]
+slant     = 10
+max_width = 220
+radius    = 6
+flare     = 6
+handle    = 5      # half-width of the grab zone between windows (px)
+
+[motion]
+speed = 2.5   # Hyprland animation speed (lower = faster); menus never animate
