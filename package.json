@@ -5,6 +5,7 @@
   "description": "Shared design tokens (tokens.toml) for the desktop and the React/Tailwind apps",
   "exports": {
     "./theme.css": "./dist/theme.css",
+    "./scale.css": "./dist/scale.css",
     "./runtime": {
       "types": "./runtime.d.ts",
       "default": "./runtime.js"
