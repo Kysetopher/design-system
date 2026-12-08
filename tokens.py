@@ -109,9 +109,11 @@ def theme_css():
 
 
 def scale_css():
-    """Type scale and icon sizes only (no colours, radii or fonts): for apps that keep their own colour theme."""
+    """Type scale, icon sizes and status colours only (no palette, radii or fonts): for apps that keep their own colour theme."""
     t = load_tokens(DEFAULT_THEME)
     lines = ["@theme {"]
+    # status colours only (good/warn/bad/info): apps with their own palette have no names for these
+    lines += [f"  --color-{k}: {t['status'][k]};" for k in ("good", "warn", "bad", "info")]
     for k, px in t["type"].items():
         lines += [f"  --text-{k}: {px}px;", f"  --text-{k}--line-height: 1.5;"]
     lines += [
