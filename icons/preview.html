@@ -80,16 +80,51 @@
 
 @media (prefers-reduced-motion: reduce) { .ico * { animation: none !important; transition: none !important; } }
 
+/* ---- hover: each icon answers the pointer with one small motion (over the icon or its button) ----
+   Use: put the <svg> inside an element with class "ico-host" (the bar button), or hover the svg itself. */
+.ico-host:hover .ico-start .t1, .ico-start:hover .t1 { transform: translate(-1px,-1px); }
+.ico-host:hover .ico-start .t2, .ico-start:hover .t2 { transform: translate(1px,-1px); }
+.ico-host:hover .ico-start .t3, .ico-start:hover .t3 { transform: translate(-1px,1px); }
+.ico-host:hover .ico-start .t4, .ico-start:hover .t4 { transform: translate(1px,1px) rotate(45deg); }
+
+.ico-host:hover .ico-claude[data-state="idle"] .star, .ico-claude[data-state="idle"]:hover .star { animation: ico-twinkle .6s ease-out; }
+
+.ico-host:hover .ico-mic[data-state="idle"] .cap, .ico-mic[data-state="idle"]:hover .cap { transform: translateY(-1.5px); }
+.ico-host:hover .ico-mic[data-state="idle"] .level, .ico-mic[data-state="idle"]:hover .level { opacity: .0; }
+
+.ico-host:hover .ico-terminal .cursor, .ico-terminal:hover .cursor { animation: ico-blink .8s steps(1) infinite; }
+
+.ico-host:hover .ico-sidebar .panel, .ico-sidebar:hover .panel { transform: translateX(-1.5px); }
+.ico-host:hover .ico-sidebar[data-state="hidden"] .panel, .ico-sidebar[data-state="hidden"]:hover .panel { transform: translateX(1.5px) scaleX(.6); opacity: .85; }
+
+.ico-host:hover .ico-volume:not([data-state="muted"]) .bar, .ico-volume:not([data-state="muted"]):hover .bar { animation: ico-bounce .35s ease-in-out 2 alternate; }
+.ico-host:hover .ico-volume .b2, .ico-volume:hover .b2 { animation-delay: .06s; }
+.ico-host:hover .ico-volume .b3, .ico-volume:hover .b3 { animation-delay: .12s; }
+.ico-host:hover .ico-volume[data-state="muted"] .x, .ico-volume[data-state="muted"]:hover .x { transform: rotate(90deg); }
+
+.ico-host:hover .ico-bluetooth:not([data-state="scanning"]) .r1, .ico-bluetooth:not([data-state="scanning"]):hover .r1 { animation: ico-ripple .7s ease-out 1; }
+.ico-host:hover .ico-bluetooth .disc, .ico-bluetooth:hover .disc { scale: 1.06; }
+
+.ico-host:hover .ico-wifi:not([data-state="connecting"]) .band, .ico-wifi:not([data-state="connecting"]):hover .band { animation: ico-sweep .5s ease-out 1; }
+.ico-host:hover .ico-wifi .w3, .ico-wifi:hover .w3 { animation-delay: .08s; }
+.ico-host:hover .ico-wifi .w4, .ico-wifi:hover .w4 { animation-delay: .16s; }
+
+.ico-host:hover .ico-wired .plug, .ico-wired:hover .plug { transform: translateY(-1.5px); }
+
+@keyframes ico-twinkle { 0% { transform: none; } 40% { transform: rotate(45deg) scale(1.12); } 100% { transform: rotate(90deg); } }
+@keyframes ico-sweep { 0% { translate: 0 0; } 40% { translate: 0 -1px; filter: brightness(1.6); } 100% { translate: 0 0; } }
+
 body { background:#0f0f10; color:#f4f4f5; font-family:'Inter',sans-serif; margin:32px; }
 h1 { font-size:18px; font-weight:600; margin:0 0 4px } p { color:#a1a1aa; margin:0 0 24px; font-size:13px }
 section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#a1a1aa; margin:0 0 8px }
 .row { display:flex; gap:10px; flex-wrap:wrap }
 .cell { background:#1e1e21; border:1px solid #27272a; width:104px; padding:14px 0 8px; display:flex; flex-direction:column; align-items:center; gap:8px }
 .big { font-size:48px; line-height:0 } .bar { font-size:16px; line-height:0; color:#a1a1aa }
+.cell:hover { background:#26262a }
 .cell span { font-size:11px; color:#8b8b94 } .live { border-color:#a1a1aa }
 </style>
-<h1>Bar icons</h1><p>Flat, filled, one SVG per icon; states set by data-state and animated by icons.css. Each cell: large + bar size (16 px). The live column cycles the states.</p>
-<section><h2>start</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-start " data-state="closed" data-x="closed" fill="currentColor">
+<h1>Bar icons</h1><p>Flat, filled, one SVG per icon; states set by data-state and animated by icons.css. Each cell: large + bar size (16 px). The live column cycles the states. <b>Hover any cell</b>: that's how the icon answers the pointer on the bar.</p>
+<section><h2>start</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-start " data-state="closed" data-x="closed" fill="currentColor">
   <!-- start / favourites. closed: 2×2 tiles · open: tiles turn into a diamond -->
   <g class="tiles">
     <rect class="t t1" x="3" y="3" width="8" height="8" rx="2.5"/>
@@ -107,7 +142,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
     <rect class="t t4" x="13" y="13" width="8" height="8" rx="4"/>
   </g>
 </svg>
-</div><span>closed</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-start " data-state="open" data-x="closed" fill="currentColor">
+</div><span>closed</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-start " data-state="open" data-x="closed" fill="currentColor">
   <!-- start / favourites. closed: 2×2 tiles · open: tiles turn into a diamond -->
   <g class="tiles">
     <rect class="t t1" x="3" y="3" width="8" height="8" rx="2.5"/>
@@ -125,7 +160,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
     <rect class="t t4" x="13" y="13" width="8" height="8" rx="4"/>
   </g>
 </svg>
-</div><span>open</span></div><div class="cell live" data-states="closed|open"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-start " data-state="closed" data-x="closed" fill="currentColor">
+</div><span>open</span></div><div class="cell live ico-host" data-states="closed|open"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-start " data-state="closed" data-x="closed" fill="currentColor">
   <!-- start / favourites. closed: 2×2 tiles · open: tiles turn into a diamond -->
   <g class="tiles">
     <rect class="t t1" x="3" y="3" width="8" height="8" rx="2.5"/>
@@ -134,7 +169,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
     <rect class="t t4" x="13" y="13" width="8" height="8" rx="4"/>
   </g>
 </svg>
-</div><span>live</span></div></div></section><section><h2>claude</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="idle" data-x="idle" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>claude</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="idle" data-x="idle" fill="currentColor">
   <!-- Ask Claude. idle · thinking (star turns + breathes) · waiting (a dot blinks: Claude needs you) -->
   <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
   <circle class="spark" cx="19" cy="19" r="2.5"/>
@@ -144,7 +179,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
   <circle class="spark" cx="19" cy="19" r="2.5"/>
 </svg>
-</div><span>idle</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="thinking" data-x="idle" fill="currentColor">
+</div><span>idle</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="thinking" data-x="idle" fill="currentColor">
   <!-- Ask Claude. idle · thinking (star turns + breathes) · waiting (a dot blinks: Claude needs you) -->
   <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
   <circle class="spark" cx="19" cy="19" r="2.5"/>
@@ -154,7 +189,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
   <circle class="spark" cx="19" cy="19" r="2.5"/>
 </svg>
-</div><span>thinking</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="waiting" data-x="idle" fill="currentColor">
+</div><span>thinking</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="waiting" data-x="idle" fill="currentColor">
   <!-- Ask Claude. idle · thinking (star turns + breathes) · waiting (a dot blinks: Claude needs you) -->
   <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
   <circle class="spark" cx="19" cy="19" r="2.5"/>
@@ -164,12 +199,12 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
   <circle class="spark" cx="19" cy="19" r="2.5"/>
 </svg>
-</div><span>waiting</span></div><div class="cell live" data-states="idle|thinking|waiting"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="idle" data-x="idle" fill="currentColor">
+</div><span>waiting</span></div><div class="cell live ico-host" data-states="idle|thinking|waiting"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude " data-state="idle" data-x="idle" fill="currentColor">
   <!-- Ask Claude. idle · thinking (star turns + breathes) · waiting (a dot blinks: Claude needs you) -->
   <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
   <circle class="spark" cx="19" cy="19" r="2.5"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>mic</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="idle" data-x="idle" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>mic</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="idle" data-x="idle" fill="currentColor">
   <!-- voice input. idle · recording (level rises and falls inside the capsule) · transcribing (dots run) -->
   <defs><clipPath id="mic-cap-8"><rect x="7" y="2" width="10" height="14" rx="5"/></clipPath></defs>
   <rect class="cap" x="7" y="2" width="10" height="14" rx="5"/>
@@ -187,7 +222,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="stem" x="11" y="17" width="2" height="3" rx="1"/>
   <rect class="base" x="7" y="20" width="10" height="2.5" rx="1.25"/>
 </svg>
-</div><span>idle</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="recording" data-x="idle" fill="currentColor">
+</div><span>idle</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="recording" data-x="idle" fill="currentColor">
   <!-- voice input. idle · recording (level rises and falls inside the capsule) · transcribing (dots run) -->
   <defs><clipPath id="mic-cap-9"><rect x="7" y="2" width="10" height="14" rx="5"/></clipPath></defs>
   <rect class="cap" x="7" y="2" width="10" height="14" rx="5"/>
@@ -205,7 +240,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="stem" x="11" y="17" width="2" height="3" rx="1"/>
   <rect class="base" x="7" y="20" width="10" height="2.5" rx="1.25"/>
 </svg>
-</div><span>recording</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="transcribing" data-x="idle" fill="currentColor">
+</div><span>recording</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="transcribing" data-x="idle" fill="currentColor">
   <!-- voice input. idle · recording (level rises and falls inside the capsule) · transcribing (dots run) -->
   <defs><clipPath id="mic-cap-10"><rect x="7" y="2" width="10" height="14" rx="5"/></clipPath></defs>
   <rect class="cap" x="7" y="2" width="10" height="14" rx="5"/>
@@ -223,7 +258,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="stem" x="11" y="17" width="2" height="3" rx="1"/>
   <rect class="base" x="7" y="20" width="10" height="2.5" rx="1.25"/>
 </svg>
-</div><span>transcribing</span></div><div class="cell live" data-states="idle|recording|transcribing"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="idle" data-x="idle" fill="currentColor">
+</div><span>transcribing</span></div><div class="cell live ico-host" data-states="idle|recording|transcribing"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic " data-state="idle" data-x="idle" fill="currentColor">
   <!-- voice input. idle · recording (level rises and falls inside the capsule) · transcribing (dots run) -->
   <defs><clipPath id="mic-cap-11"><rect x="7" y="2" width="10" height="14" rx="5"/></clipPath></defs>
   <rect class="cap" x="7" y="2" width="10" height="14" rx="5"/>
@@ -232,7 +267,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="stem" x="11" y="17" width="2" height="3" rx="1"/>
   <rect class="base" x="7" y="20" width="10" height="2.5" rx="1.25"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>terminal</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-terminal " data-state="idle" data-x="idle" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>terminal</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-terminal " data-state="idle" data-x="idle" fill="currentColor">
   <!-- terminal: a solid tile with the prompt cut out. busy: the cursor blinks -->
   <defs><mask id="term-cut-12">
     <rect width="24" height="24" fill="#fff"/>
@@ -250,7 +285,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   </mask></defs>
   <rect x="2" y="4" width="20" height="16" rx="4" mask="url(#term-cut-1012)"/>
 </svg>
-</div><span>idle</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-terminal " data-state="busy" data-x="idle" fill="currentColor">
+</div><span>idle</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-terminal " data-state="busy" data-x="idle" fill="currentColor">
   <!-- terminal: a solid tile with the prompt cut out. busy: the cursor blinks -->
   <defs><mask id="term-cut-13">
     <rect width="24" height="24" fill="#fff"/>
@@ -268,7 +303,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   </mask></defs>
   <rect x="2" y="4" width="20" height="16" rx="4" mask="url(#term-cut-1013)"/>
 </svg>
-</div><span>busy</span></div><div class="cell live" data-states="idle|busy"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-terminal " data-state="idle" data-x="idle" fill="currentColor">
+</div><span>busy</span></div><div class="cell live ico-host" data-states="idle|busy"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-terminal " data-state="idle" data-x="idle" fill="currentColor">
   <!-- terminal: a solid tile with the prompt cut out. busy: the cursor blinks -->
   <defs><mask id="term-cut-14">
     <rect width="24" height="24" fill="#fff"/>
@@ -277,7 +312,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   </mask></defs>
   <rect x="2" y="4" width="20" height="16" rx="4" mask="url(#term-cut-14)"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>sidebar</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="open" data-x="open" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>sidebar</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="open" data-x="open" fill="currentColor">
   <!-- sidebar. open (panel solid) · hidden (panel tucked away) · none (nothing in it) -->
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
@@ -287,7 +322,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
 </svg>
-</div><span>open</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="hidden" data-x="open" fill="currentColor">
+</div><span>open</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="hidden" data-x="open" fill="currentColor">
   <!-- sidebar. open (panel solid) · hidden (panel tucked away) · none (nothing in it) -->
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
@@ -297,7 +332,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
 </svg>
-</div><span>hidden</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="none" data-x="open" fill="currentColor">
+</div><span>hidden</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="none" data-x="open" fill="currentColor">
   <!-- sidebar. open (panel solid) · hidden (panel tucked away) · none (nothing in it) -->
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
@@ -307,12 +342,12 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
 </svg>
-</div><span>none</span></div><div class="cell live" data-states="open|hidden|none"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="open" data-x="open" fill="currentColor">
+</div><span>none</span></div><div class="cell live ico-host" data-states="open|hidden|none"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar " data-state="open" data-x="open" fill="currentColor">
   <!-- sidebar. open (panel solid) · hidden (panel tucked away) · none (nothing in it) -->
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>volume</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="mid" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>volume</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="mid" fill="currentColor">
   <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
   <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
   <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
@@ -328,7 +363,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
   <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
 </svg>
-</div><span>muted</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="low" data-x="mid" fill="currentColor">
+</div><span>muted</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="low" data-x="mid" fill="currentColor">
   <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
   <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
   <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
@@ -344,7 +379,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
   <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
 </svg>
-</div><span>low</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="mid" data-x="mid" fill="currentColor">
+</div><span>low</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="mid" data-x="mid" fill="currentColor">
   <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
   <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
   <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
@@ -360,7 +395,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
   <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
 </svg>
-</div><span>mid</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="high" data-x="mid" fill="currentColor">
+</div><span>mid</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="high" data-x="mid" fill="currentColor">
   <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
   <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
   <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
@@ -376,7 +411,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
   <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
 </svg>
-</div><span>high</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume playing" data-state="high" data-x="mid" fill="currentColor">
+</div><span>high</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume playing" data-state="high" data-x="mid" fill="currentColor">
   <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
   <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
   <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
@@ -392,7 +427,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
   <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
 </svg>
-</div><span>high playing</span></div><div class="cell live" data-states="muted|low|mid|high|high playing"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="mid" fill="currentColor">
+</div><span>high playing</span></div><div class="cell live ico-host" data-states="muted|low|mid|high|high playing"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="mid" fill="currentColor">
   <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
   <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
   <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
@@ -400,7 +435,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
   <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>bluetooth</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>bluetooth</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-25">
     <rect width="24" height="24" fill="#fff"/>
@@ -422,7 +457,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1025)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><span>off</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="on" data-x="on" fill="currentColor">
+</div><span>off</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="on" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-26">
     <rect width="24" height="24" fill="#fff"/>
@@ -444,7 +479,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1026)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><span>on</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="scanning" data-x="on" fill="currentColor">
+</div><span>on</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="scanning" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-27">
     <rect width="24" height="24" fill="#fff"/>
@@ -466,7 +501,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1027)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><span>scanning</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="connected" data-x="on" fill="currentColor">
+</div><span>scanning</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="connected" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-28">
     <rect width="24" height="24" fill="#fff"/>
@@ -488,7 +523,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1028)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><span>connected</span></div><div class="cell live" data-states="off|on|scanning|connected"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
+</div><span>connected</span></div><div class="cell live ico-host" data-states="off|on|scanning|connected"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-29">
     <rect width="24" height="24" fill="#fff"/>
@@ -499,7 +534,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-29)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>wifi</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="offline" data-x="s3" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>wifi</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="offline" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
@@ -513,7 +548,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>offline</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s0" data-x="s3" fill="currentColor">
+</div><span>offline</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s0" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
@@ -527,7 +562,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>s0</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s1" data-x="s3" fill="currentColor">
+</div><span>s0</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s1" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
@@ -541,7 +576,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>s1</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s2" data-x="s3" fill="currentColor">
+</div><span>s1</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s2" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
@@ -555,7 +590,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>s2</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s3" data-x="s3" fill="currentColor">
+</div><span>s2</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s3" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
@@ -569,7 +604,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>s3</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s4" data-x="s3" fill="currentColor">
+</div><span>s3</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="s4" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
@@ -583,7 +618,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>s4</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="connecting" data-x="s3" fill="currentColor">
+</div><span>s4</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="connecting" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
@@ -597,14 +632,14 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>connecting</span></div><div class="cell live" data-states="offline|s0|s1|s2|s3|s4|connecting"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="offline" data-x="s3" fill="currentColor">
+</div><span>connecting</span></div><div class="cell live ico-host" data-states="offline|s0|s1|s2|s3|s4|connecting"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="offline" data-x="s3" fill="currentColor">
   <!-- Wi-Fi as a solid fan. s0…s4 = signal (lit bands) · connecting (bands fill in turn) · offline -->
   <path class="band w4" d="M1.6 9.2a15 15 0 0 1 20.8 0l-1.9 2.1a12.2 12.2 0 0 0-17 0z"/>
   <path class="band w3" d="M4.9 12.8a10.3 10.3 0 0 1 14.2 0l-1.9 2.1a7.5 7.5 0 0 0-10.4 0z"/>
   <path class="band w2" d="M8.2 16.4a5.6 5.6 0 0 1 7.6 0L12 20.6z"/>
   <path class="x" d="M20.73 15.50 L22.15 16.92 L20.66 18.40 L22.15 19.88 L20.73 21.30 L19.25 19.81 L17.77 21.30 L16.35 19.88 L17.84 18.40 L16.35 16.92 L17.77 15.50 L19.25 16.99Z" stroke-linejoin="round"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>wired</h2><div class="row"><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
+</div><span>live</span></div></div></section><section><h2>wired</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
   <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
   <defs><mask id="wired-cut-38">
     <rect width="24" height="24" fill="#fff"/>
@@ -624,7 +659,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   </mask></defs>
   <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-1038)"/>
 </svg>
-</div><span>down</span></div><div class="cell"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="up" data-x="up" fill="currentColor">
+</div><span>down</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="up" data-x="up" fill="currentColor">
   <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
   <defs><mask id="wired-cut-39">
     <rect width="24" height="24" fill="#fff"/>
@@ -644,7 +679,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   </mask></defs>
   <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-1039)"/>
 </svg>
-</div><span>up</span></div><div class="cell live" data-states="down|up"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
+</div><span>up</span></div><div class="cell live ico-host" data-states="down|up"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
   <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
   <defs><mask id="wired-cut-40">
     <rect width="24" height="24" fill="#fff"/>

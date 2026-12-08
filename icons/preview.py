@@ -35,9 +35,9 @@ for name, states in STATES.items():
     cells = []
     for s in states:
         uid += 1
-        cells.append(f'<div class="cell"><div class="big">{icon(name, s, uid)}</div><div class="bar">{icon(name, s, uid + 1000)}</div><span>{html.escape(s)}</span></div>')
+        cells.append(f'<div class="cell ico-host"><div class="big">{icon(name, s, uid)}</div><div class="bar">{icon(name, s, uid + 1000)}</div><span>{html.escape(s)}</span></div>')
     uid += 1
-    live = f'<div class="cell live" data-states="{"|".join(states)}"><div class="big">{icon(name, states[0], uid)}</div><span>live</span></div>'
+    live = f'<div class="cell live ico-host" data-states="{"|".join(states)}"><div class="big">{icon(name, states[0], uid)}</div><span>live</span></div>'
     rows.append(f'<section><h2>{name}</h2><div class="row">{"".join(cells)}{live}</div></section>')
 
 page = f"""<!doctype html><meta charset="utf-8"><title>Bar icons</title>
@@ -49,9 +49,10 @@ section {{ margin-bottom:22px }} h2 {{ font-size:12px; text-transform:uppercase;
 .row {{ display:flex; gap:10px; flex-wrap:wrap }}
 .cell {{ background:{v['color_surface']}; border:1px solid {v['color_border']}; width:104px; padding:14px 0 8px; display:flex; flex-direction:column; align-items:center; gap:8px }}
 .big {{ font-size:48px; line-height:0 }} .bar {{ font-size:16px; line-height:0; color:{v['color_text_muted']} }}
+.cell:hover {{ background:{v['color_hover']} }}
 .cell span {{ font-size:11px; color:{v['color_text_dim']} }} .live {{ border-color:{v['color_text_muted']} }}
 </style>
-<h1>Bar icons</h1><p>Flat, filled, one SVG per icon; states set by data-state and animated by icons.css. Each cell: large + bar size (16 px). The live column cycles the states.</p>
+<h1>Bar icons</h1><p>Flat, filled, one SVG per icon; states set by data-state and animated by icons.css. Each cell: large + bar size (16 px). The live column cycles the states. <b>Hover any cell</b>: that's how the icon answers the pointer on the bar.</p>
 {"".join(rows)}
 <script>
 for (const c of document.querySelectorAll('.live')) {{

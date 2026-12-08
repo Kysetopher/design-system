@@ -77,3 +77,37 @@
 @keyframes ico-fill { 0%, 100% { opacity: var(--ico-dim); } 40%, 60% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) { .ico * { animation: none !important; transition: none !important; } }
+
+/* ---- hover: each icon answers the pointer with one small motion (over the icon or its button) ----
+   Use: put the <svg> inside an element with class "ico-host" (the bar button), or hover the svg itself. */
+.ico-host:hover .ico-start .t1, .ico-start:hover .t1 { transform: translate(-1px,-1px); }
+.ico-host:hover .ico-start .t2, .ico-start:hover .t2 { transform: translate(1px,-1px); }
+.ico-host:hover .ico-start .t3, .ico-start:hover .t3 { transform: translate(-1px,1px); }
+.ico-host:hover .ico-start .t4, .ico-start:hover .t4 { transform: translate(1px,1px) rotate(45deg); }
+
+.ico-host:hover .ico-claude[data-state="idle"] .star, .ico-claude[data-state="idle"]:hover .star { animation: ico-twinkle .6s ease-out; }
+
+.ico-host:hover .ico-mic[data-state="idle"] .cap, .ico-mic[data-state="idle"]:hover .cap { transform: translateY(-1.5px); }
+.ico-host:hover .ico-mic[data-state="idle"] .level, .ico-mic[data-state="idle"]:hover .level { opacity: .0; }
+
+.ico-host:hover .ico-terminal .cursor, .ico-terminal:hover .cursor { animation: ico-blink .8s steps(1) infinite; }
+
+.ico-host:hover .ico-sidebar .panel, .ico-sidebar:hover .panel { transform: translateX(-1.5px); }
+.ico-host:hover .ico-sidebar[data-state="hidden"] .panel, .ico-sidebar[data-state="hidden"]:hover .panel { transform: translateX(1.5px) scaleX(.6); opacity: .85; }
+
+.ico-host:hover .ico-volume:not([data-state="muted"]) .bar, .ico-volume:not([data-state="muted"]):hover .bar { animation: ico-bounce .35s ease-in-out 2 alternate; }
+.ico-host:hover .ico-volume .b2, .ico-volume:hover .b2 { animation-delay: .06s; }
+.ico-host:hover .ico-volume .b3, .ico-volume:hover .b3 { animation-delay: .12s; }
+.ico-host:hover .ico-volume[data-state="muted"] .x, .ico-volume[data-state="muted"]:hover .x { transform: rotate(90deg); }
+
+.ico-host:hover .ico-bluetooth:not([data-state="scanning"]) .r1, .ico-bluetooth:not([data-state="scanning"]):hover .r1 { animation: ico-ripple .7s ease-out 1; }
+.ico-host:hover .ico-bluetooth .disc, .ico-bluetooth:hover .disc { scale: 1.06; }
+
+.ico-host:hover .ico-wifi:not([data-state="connecting"]) .band, .ico-wifi:not([data-state="connecting"]):hover .band { animation: ico-sweep .5s ease-out 1; }
+.ico-host:hover .ico-wifi .w3, .ico-wifi:hover .w3 { animation-delay: .08s; }
+.ico-host:hover .ico-wifi .w4, .ico-wifi:hover .w4 { animation-delay: .16s; }
+
+.ico-host:hover .ico-wired .plug, .ico-wired:hover .plug { transform: translateY(-1.5px); }
+
+@keyframes ico-twinkle { 0% { transform: none; } 40% { transform: rotate(45deg) scale(1.12); } 100% { transform: rotate(90deg); } }
+@keyframes ico-sweep { 0% { translate: 0 0; } 40% { translate: 0 -1px; filter: brightness(1.6); } 100% { translate: 0 0; } }
