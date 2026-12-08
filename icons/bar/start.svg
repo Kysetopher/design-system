@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-start" data-state="closed" fill="currentColor">
+  <!-- start / favourites. closed: 2×2 tiles · open: tiles turn into a diamond -->
+  <g class="tiles">
+    <rect class="t t1" x="3" y="3" width="8" height="8" rx="2.5"/>
+    <rect class="t t2" x="13" y="3" width="8" height="8" rx="2.5"/>
+    <rect class="t t3" x="3" y="13" width="8" height="8" rx="2.5"/>
+    <rect class="t t4" x="13" y="13" width="8" height="8" rx="4"/>
+  </g>
+</svg>

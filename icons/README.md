@@ -1,0 +1,24 @@
+# Icons
+
+Our own icon set: **flat, filled, simple** (no outlines), 24 × 24 grid, `currentColor`.
+Dimmed parts (inactive levels) use `--ico-dim` opacity; cut-outs are SVG masks.
+
+## Bar icons (`bar/`)
+One SVG per icon; its status is the `data-state` attribute on the `<svg>`, and `bar/icons.css` animates
+between states (transitions) and within them (loops). Inline the SVG (not `<img>`) so CSS reaches it; give
+mask/clip ids a unique suffix per copy.
+
+| Icon | States |
+|---|---|
+| start | closed · open |
+| claude | idle · thinking · waiting |
+| mic | idle · recording · transcribing |
+| terminal | idle · busy |
+| sidebar | open · hidden · none |
+| volume | muted · low · mid · high (+ class `playing`) |
+| bluetooth | off · on · scanning · connected |
+| wifi | offline · s0 · s1 · s2 · s3 · s4 · connecting |
+| wired | down · up |
+
+Preview: `python3 icons/preview.py [theme]` → `icons/preview.html` (every state + a live column cycling them).
+Reduced motion is honoured (`prefers-reduced-motion`).

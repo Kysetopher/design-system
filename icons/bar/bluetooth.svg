@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth" data-state="on" fill="currentColor">
+  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
+  <defs><mask id="bt-cut">
+    <rect width="24" height="24" fill="#fff"/>
+    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
+  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
+  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut)"/>
+  <circle class="link" cx="19.5" cy="19.5" r="3"/>
+</svg>

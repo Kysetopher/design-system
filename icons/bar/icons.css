@@ -1,0 +1,79 @@
+/* Bar icon states + animations. Each icon is one SVG (icons/bar/*.svg, inlined); set data-state on its <svg>.
+   Colour = currentColor (the token text colours); dimmed parts use --ico-dim. Transitions make state changes
+   move instead of jump. Honour reduced motion. */
+.ico { width: 1em; height: 1em; display: inline-block; overflow: visible; --ico-dim: 0.28; }
+.ico * { transition: opacity 220ms ease, transform 260ms cubic-bezier(.2,.8,.2,1), height 220ms ease, y 220ms ease, width 220ms ease, x 220ms ease; transform-box: fill-box; transform-origin: center; }
+
+/* start: closed 2×2 tiles → open: tiles rotate into a diamond, the last one round */
+.ico-start[data-state="open"] .tiles { transform: rotate(45deg) scale(.92); transform-origin: 12px 12px; transform-box: view-box; }
+.ico-start[data-state="open"] .t4 { opacity: var(--ico-dim); }
+
+/* claude */
+.ico-claude .spark { opacity: 0; transform: scale(.3); }
+.ico-claude[data-state="thinking"] .star { animation: ico-turn 2.4s linear infinite, ico-breathe 1.2s ease-in-out infinite alternate; }
+.ico-claude[data-state="waiting"] .spark { opacity: 1; transform: none; animation: ico-blink 1s steps(1) infinite; }
+.ico-claude[data-state="waiting"] .star { transform: scale(.86) translate(-1px,-1px); }
+
+/* mic: idle = solid capsule · recording = dim capsule, level rises/falls · transcribing = dots run */
+.ico-mic .level { opacity: 0; }
+.ico-mic .dots { opacity: 0; }
+.ico-mic[data-state="recording"] .cap, .ico-mic[data-state="transcribing"] .cap { opacity: var(--ico-dim); }
+.ico-mic[data-state="recording"] .level { opacity: 1; animation: ico-level .9s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 12px 16px; }
+.ico-mic[data-state="transcribing"] .dots { opacity: 1; }
+.ico-mic[data-state="transcribing"] .d { animation: ico-hop .9s ease-in-out infinite; }
+.ico-mic[data-state="transcribing"] .d2 { animation-delay: .15s; }
+.ico-mic[data-state="transcribing"] .d3 { animation-delay: .3s; }
+
+/* terminal: busy = cursor blinks (it's a cut-out, so it blinks open/closed) */
+.ico-terminal[data-state="busy"] .cursor { animation: ico-blink 1s steps(1) infinite; }
+
+/* sidebar */
+.ico-sidebar .main { opacity: var(--ico-dim); }
+.ico-sidebar[data-state="hidden"] .panel { transform: translateX(3.5px) scaleX(.35); opacity: .6; }
+.ico-sidebar[data-state="hidden"] .main { opacity: .6; }
+.ico-sidebar[data-state="none"] .panel { opacity: var(--ico-dim); transform: scaleX(.35); }
+
+/* volume: muted · low · mid · high; .playing makes the lit bars bounce */
+.ico-volume .x { opacity: 0; transform: scale(.4); }
+.ico-volume[data-state="low"] .b2, .ico-volume[data-state="low"] .b3, .ico-volume[data-state="mid"] .b3 { opacity: var(--ico-dim); }
+.ico-volume[data-state="muted"] .bar { opacity: 0; transform: scaleY(.2); }
+.ico-volume[data-state="muted"] .x { opacity: 1; transform: none; }
+.ico-volume[data-state="muted"] .speaker { opacity: .6; }
+.ico-volume.playing:not([data-state="muted"]) .bar { animation: ico-bounce .7s ease-in-out infinite alternate; }
+.ico-volume.playing .b2 { animation-delay: .12s !important; }
+.ico-volume.playing .b3 { animation-delay: .24s !important; }
+
+/* bluetooth: off · on · scanning (two ripples spread out) · connected (link dot, disc nudged) */
+.ico-bluetooth .ripple { opacity: 0; }
+.ico-bluetooth .link { opacity: 0; transform: scale(.3); }
+.ico-bluetooth[data-state="off"] .disc { opacity: var(--ico-dim); }
+.ico-bluetooth[data-state="scanning"] .ripple { animation: ico-ripple 1.6s ease-out infinite; }
+.ico-bluetooth[data-state="scanning"] .r2 { animation-delay: .8s; }
+.ico-bluetooth[data-state="connected"] .disc { transform: scale(.82) translate(-1.4px,-1.4px); }
+.ico-bluetooth[data-state="connected"] .link { opacity: 1; transform: none; }
+
+/* wifi: s0…s4 signal · connecting (bands fill in turn) · offline (dim + ×) */
+.ico-wifi .x { opacity: 0; transform: scale(.4); }
+.ico-wifi[data-state="s0"] .band, .ico-wifi[data-state="offline"] .band { opacity: var(--ico-dim); }
+.ico-wifi[data-state="s1"] .w4, .ico-wifi[data-state="s1"] .w3,
+.ico-wifi[data-state="s2"] .w4 { opacity: var(--ico-dim); }
+.ico-wifi[data-state="s2"] .w3 { opacity: .6; }
+.ico-wifi[data-state="s3"] .w4 { opacity: .6; }
+.ico-wifi[data-state="offline"] .x { opacity: 1; transform: none; }
+.ico-wifi[data-state="connecting"] .band { animation: ico-fill 1.2s ease-in-out infinite; opacity: var(--ico-dim); }
+.ico-wifi[data-state="connecting"] .w3 { animation-delay: .2s; }
+.ico-wifi[data-state="connecting"] .w4 { animation-delay: .4s; }
+
+/* wired */
+.ico-wired[data-state="down"] .plug { opacity: var(--ico-dim); }
+
+@keyframes ico-turn { to { transform: rotate(360deg); } }
+@keyframes ico-breathe { from { scale: .88; } to { scale: 1.05; } }
+@keyframes ico-blink { 50% { opacity: 0; } }
+@keyframes ico-level { 0% { transform: scaleY(.25); } 40% { transform: scaleY(.7); } 70% { transform: scaleY(.45); } 100% { transform: scaleY(1); } }
+@keyframes ico-hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-2.5px); } }
+@keyframes ico-bounce { from { transform: scaleY(.55); } to { transform: none; } }
+@keyframes ico-ripple { from { transform: scale(.8); opacity: .5; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes ico-fill { 0%, 100% { opacity: var(--ico-dim); } 40%, 60% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .ico * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired" data-state="up" fill="currentColor">
+  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
+  <defs><mask id="wired-cut">
+    <rect width="24" height="24" fill="#fff"/>
+    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+  </mask></defs>
+  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut)"/>
+</svg>

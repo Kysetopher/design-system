@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-claude" data-state="idle" fill="currentColor">
+  <!-- Ask Claude. idle · thinking (star turns + breathes) · waiting (a dot blinks: Claude needs you) -->
+  <path class="star" d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"/>
+  <circle class="spark" cx="19" cy="19" r="2.5"/>
+</svg>

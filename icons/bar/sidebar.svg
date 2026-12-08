@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-sidebar" data-state="open" fill="currentColor">
+  <!-- sidebar. open (panel solid) · hidden (panel tucked away) · none (nothing in it) -->
+  <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
+  <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
+</svg>

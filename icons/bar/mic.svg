@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-mic" data-state="idle" fill="currentColor">
+  <!-- voice input. idle · recording (level rises and falls inside the capsule) · transcribing (dots run) -->
+  <defs><clipPath id="mic-cap"><rect x="7" y="2" width="10" height="14" rx="5"/></clipPath></defs>
+  <rect class="cap" x="7" y="2" width="10" height="14" rx="5"/>
+  <g clip-path="url(#mic-cap)"><rect class="level" x="7" y="2" width="10" height="14"/></g>
+  <g class="dots"><circle class="d d1" cx="9.5" cy="9" r="1.4"/><circle class="d d2" cx="12" cy="9" r="1.4"/><circle class="d d3" cx="14.5" cy="9" r="1.4"/></g>
+  <rect class="stem" x="11" y="17" width="2" height="3" rx="1"/>
+  <rect class="base" x="7" y="20" width="10" height="2.5" rx="1.25"/>
+</svg>

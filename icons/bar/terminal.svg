@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-terminal" data-state="idle" fill="currentColor">
+  <!-- terminal: a solid tile with the prompt cut out. busy: the cursor blinks -->
+  <defs><mask id="term-cut">
+    <rect width="24" height="24" fill="#fff"/>
+    <path d="M6.5 8.5l3.5 3.5-3.5 3.5" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="cursor" x="12" y="14.4" width="6" height="2.2" rx="1.1" fill="#000"/>
+  </mask></defs>
+  <rect x="2" y="4" width="20" height="16" rx="4" mask="url(#term-cut)"/>
+</svg>
