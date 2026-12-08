@@ -35,15 +35,19 @@
 .ico-sidebar[data-state="hidden"] .main { opacity: .6; }
 .ico-sidebar[data-state="none"] .panel { opacity: var(--ico-dim); transform: scaleX(.35); }
 
-/* volume: muted · low · mid · high; .playing makes the lit bars bounce */
-.ico-volume .x { opacity: 0; transform: scale(.4); }
-.ico-volume[data-state="low"] .b2, .ico-volume[data-state="low"] .b3, .ico-volume[data-state="mid"] .b3 { opacity: var(--ico-dim); }
-.ico-volume[data-state="muted"] .bar { opacity: 0; transform: scaleY(.2); }
+/* volume: the fan fills outward with --lvl (0…1, set on the svg); muted · on · max */
+.ico-volume .fan.dim { opacity: var(--ico-dim); }
+.ico-volume .reach { transform-box: view-box; transform-origin: 11.2px 12px;
+  transform: scale(calc(0.27 + var(--lvl, .6) * 0.73)); transition: transform 240ms cubic-bezier(.2,.8,.2,1); }
+.ico-volume .x { opacity: 0; transform: scale(.3); }
+.ico-volume[data-state="muted"] .fan { opacity: 0; transform: translateX(-3px) scaleX(.6); }
 .ico-volume[data-state="muted"] .x { opacity: 1; transform: none; }
 .ico-volume[data-state="muted"] .speaker { opacity: .6; }
-.ico-volume.playing:not([data-state="muted"]) .bar { animation: ico-bounce .7s ease-in-out infinite alternate; }
-.ico-volume.playing .b2 { animation-delay: .12s !important; }
-.ico-volume.playing .b3 { animation-delay: .24s !important; }
+.ico-volume[data-state="max"] .reach { transform: scale(1.02); }
+.ico-volume[data-state="max"] .wv { animation: ico-wave 2.4s ease-out infinite; transform-box: view-box; transform-origin: 11.2px 12px; }
+.ico-volume[data-state="max"] .w2 { animation-delay: .14s; }
+.ico-volume[data-state="max"] .w3 { animation-delay: .28s; }
+.ico-volume.playing:not([data-state="muted"]):not([data-state="max"]) .fan.lit { animation: ico-breathe-fan 1.1s ease-in-out infinite alternate; }
 
 /* bluetooth: off · on · scanning (two ripples spread out) · connected (link dot, disc nudged) */
 .ico-bluetooth .ripple { opacity: 0; }
@@ -97,9 +101,7 @@
 .ico-host:hover .ico-sidebar .panel, .ico-sidebar:hover .panel { transform: translateX(-1.5px); }
 .ico-host:hover .ico-sidebar[data-state="hidden"] .panel, .ico-sidebar[data-state="hidden"]:hover .panel { transform: translateX(1.5px) scaleX(.6); opacity: .85; }
 
-.ico-host:hover .ico-volume:not([data-state="muted"]) .bar, .ico-volume:not([data-state="muted"]):hover .bar { animation: ico-bounce .35s ease-in-out 2 alternate; }
-.ico-host:hover .ico-volume .b2, .ico-volume:hover .b2 { animation-delay: .06s; }
-.ico-host:hover .ico-volume .b3, .ico-volume:hover .b3 { animation-delay: .12s; }
+.ico-host:hover .ico-volume:not([data-state="muted"]) .reach, .ico-volume:not([data-state="muted"]):hover .reach { animation: ico-refill .5s cubic-bezier(.2,.8,.2,1); }
 .ico-host:hover .ico-volume[data-state="muted"] .x, .ico-volume[data-state="muted"]:hover .x { transform: rotate(90deg); }
 
 .ico-host:hover .ico-bluetooth:not([data-state="scanning"]) .r1, .ico-bluetooth:not([data-state="scanning"]):hover .r1 { animation: ico-ripple .7s ease-out 1; }
@@ -113,6 +115,9 @@
 
 @keyframes ico-twinkle { 0% { transform: none; } 40% { transform: rotate(45deg) scale(1.12); } 100% { transform: rotate(90deg); } }
 @keyframes ico-sweep { 0% { translate: 0 0; } 40% { translate: 0 -1px; filter: brightness(1.6); } 100% { translate: 0 0; } }
+@keyframes ico-refill { from { transform: scale(.27); } }
+@keyframes ico-breathe-fan { from { opacity: .82; } to { opacity: 1; } }
+@keyframes ico-wave { 0%, 60%, 100% { transform: none; opacity: 1; } 10% { transform: scale(1.09); opacity: .55; } 22% { transform: scale(.98); opacity: 1; } }
 
 body { background:#0f0f10; color:#f4f4f5; font-family:'Inter',sans-serif; margin:32px; }
 h1 { font-size:18px; font-weight:600; margin:0 0 4px } p { color:#a1a1aa; margin:0 0 24px; font-size:13px }
@@ -347,139 +352,232 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <rect class="main" x="2" y="4" width="13" height="16" rx="3"/>
   <rect class="panel" x="16.5" y="4" width="5.5" height="16" rx="2.5"/>
 </svg>
-</div><span>live</span></div></div></section><section><h2>volume</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><span>live</span></div></div></section><section><h2>volume</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="on" fill="currentColor" style="--lvl:.6">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-19" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-19)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="on" fill="currentColor" style="--lvl:.6">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-1019" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-1019)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><span>muted</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="low" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><span>muted</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.1">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-20" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-20)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="low" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.1">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-1020" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-1020)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><span>low</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="mid" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><span>on .1</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.35">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-21" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-21)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="mid" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.35">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-1021" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-1021)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><span>mid</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="high" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><span>on .35</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.6">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-22" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-22)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="high" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.6">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-1022" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-1022)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><span>high</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume playing" data-state="high" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><span>on .6</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.85">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-23" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-23)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume playing" data-state="high" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="on" data-x="on" fill="currentColor" style="--lvl:.85">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-1023" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-1023)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
-</div><span>high playing</span></div><div class="cell live ico-host" data-states="muted|low|mid|high|high playing"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="mid" fill="currentColor">
-  <!-- volume. muted · low · mid · high (bars light up; playing: the lit bars bounce) -->
-  <path class="speaker" d="M3 9.5A1.5 1.5 0 0 1 4.5 8H7l4.2-3.6A1 1 0 0 1 12.8 5.2v13.6a1 1 0 0 1-1.6.8L7 16H4.5A1.5 1.5 0 0 1 3 14.5z"/>
-  <rect class="bar b1" x="14.5" y="10" width="2" height="4" rx="1"/>
-  <rect class="bar b2" x="17.5" y="8" width="2" height="8" rx="1"/>
-  <rect class="bar b3" x="20.5" y="6" width="2" height="12" rx="1"/>
-  <path class="x" d="M20.26 8.32 L21.88 9.94 L19.73 12.10 L21.88 14.26 L20.26 15.88 L18.10 13.73 L15.94 15.88 L14.32 14.26 L16.47 12.10 L14.32 9.94 L15.94 8.32 L18.10 10.47Z" stroke-linejoin="round"/>
+</div><span>on .85</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="max" data-x="on" fill="currentColor" style="--lvl:1">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-24" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-24)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
+</svg>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="max" data-x="on" fill="currentColor" style="--lvl:1">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-1024" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-1024)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
+</svg>
+</div><span>max 1</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume playing" data-state="on" data-x="on" fill="currentColor" style="--lvl:.6">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-25" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-25)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
+</svg>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume playing" data-state="on" data-x="on" fill="currentColor" style="--lvl:.6">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-1025" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-1025)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
+</svg>
+</div><span>on .6 playing</span></div><div class="cell live ico-host" data-states="muted|on lvl=.1|on lvl=.35|on lvl=.6|on lvl=.85|max lvl=1|on lvl=.6 playing"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-volume " data-state="muted" data-x="on" fill="currentColor" style="--lvl:.6">
+  <!-- volume: a solid speaker and a sound fan that fills outward with the level.
+       data-state: on · muted · max (100 %: the fan is full and a wave pulses outward through it).
+       The level is the CSS variable --lvl (0…1) on the svg (the lit fan is masked by a disc scaled by it).
+       Class "playing": the lit fan breathes. -->
+  <defs><mask id="vol-lit-26" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <circle class="reach" cx="11.2" cy="12.0" r="12.6" fill="#fff"/>
+  </mask></defs>
+  <path class="speaker" d="M2.5 9.6A1.6 1.6 0 0 1 4.1 8H6.4l3.9-3.4A1 1 0 0 1 12 5.4v13.2a1 1 0 0 1-1.7.8L6.4 16H4.1a1.6 1.6 0 0 1-1.6-1.6z"/>
+  <path class="fan dim" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66ZM17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38ZM20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  <g class="fan lit" mask="url(#vol-lit-26)">
+    <path class="wv w1" d="M15.36 8.25A5.6 5.6 0 0 1 15.36 15.75L13.80 14.34A3.5 3.5 0 0 0 13.80 9.66Z"/><path class="wv w2" d="M17.89 5.98A9.0 9.0 0 0 1 17.89 18.02L16.33 16.62A6.9 6.9 0 0 0 16.33 7.38Z"/><path class="wv w3" d="M20.41 3.70A12.4 12.4 0 0 1 20.41 20.30L18.85 18.89A10.3 10.3 0 0 0 18.85 5.11Z"/>
+  </g>
+  <path class="x" d="M19.4 8.3L21.1 10l-2.1 2.1 2.1 2.1-1.7 1.7-2.1-2.1-2.1 2.1-1.7-1.7 2.1-2.1-2.1-2.1 1.7-1.7 2.1 2.1z"/>
 </svg>
 </div><span>live</span></div></div></section><section><h2>bluetooth</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
-  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
-  <defs><mask id="bt-cut-25">
-    <rect width="24" height="24" fill="#fff"/>
-    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  </mask></defs>
-  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
-  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
-  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-25)"/>
-  <circle class="link" cx="19.5" cy="19.5" r="3"/>
-</svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
-  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
-  <defs><mask id="bt-cut-1025">
-    <rect width="24" height="24" fill="#fff"/>
-    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  </mask></defs>
-  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
-  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
-  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1025)"/>
-  <circle class="link" cx="19.5" cy="19.5" r="3"/>
-</svg>
-</div><span>off</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="on" data-x="on" fill="currentColor">
-  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
-  <defs><mask id="bt-cut-26">
-    <rect width="24" height="24" fill="#fff"/>
-    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  </mask></defs>
-  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
-  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
-  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-26)"/>
-  <circle class="link" cx="19.5" cy="19.5" r="3"/>
-</svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="on" data-x="on" fill="currentColor">
-  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
-  <defs><mask id="bt-cut-1026">
-    <rect width="24" height="24" fill="#fff"/>
-    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  </mask></defs>
-  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
-  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
-  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1026)"/>
-  <circle class="link" cx="19.5" cy="19.5" r="3"/>
-</svg>
-</div><span>on</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="scanning" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-27">
     <rect width="24" height="24" fill="#fff"/>
@@ -490,7 +588,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-27)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="scanning" data-x="on" fill="currentColor">
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-1027">
     <rect width="24" height="24" fill="#fff"/>
@@ -501,7 +599,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1027)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><span>scanning</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="connected" data-x="on" fill="currentColor">
+</div><span>off</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="on" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-28">
     <rect width="24" height="24" fill="#fff"/>
@@ -512,7 +610,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-28)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="connected" data-x="on" fill="currentColor">
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="on" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-1028">
     <rect width="24" height="24" fill="#fff"/>
@@ -523,7 +621,7 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1028)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
-</div><span>connected</span></div><div class="cell live ico-host" data-states="off|on|scanning|connected"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
+</div><span>on</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="scanning" data-x="on" fill="currentColor">
   <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
   <defs><mask id="bt-cut-29">
     <rect width="24" height="24" fill="#fff"/>
@@ -532,6 +630,50 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
   <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
   <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-29)"/>
+  <circle class="link" cx="19.5" cy="19.5" r="3"/>
+</svg>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="scanning" data-x="on" fill="currentColor">
+  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
+  <defs><mask id="bt-cut-1029">
+    <rect width="24" height="24" fill="#fff"/>
+    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
+  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
+  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1029)"/>
+  <circle class="link" cx="19.5" cy="19.5" r="3"/>
+</svg>
+</div><span>scanning</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="connected" data-x="on" fill="currentColor">
+  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
+  <defs><mask id="bt-cut-30">
+    <rect width="24" height="24" fill="#fff"/>
+    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
+  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
+  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-30)"/>
+  <circle class="link" cx="19.5" cy="19.5" r="3"/>
+</svg>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="connected" data-x="on" fill="currentColor">
+  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
+  <defs><mask id="bt-cut-1030">
+    <rect width="24" height="24" fill="#fff"/>
+    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
+  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
+  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-1030)"/>
+  <circle class="link" cx="19.5" cy="19.5" r="3"/>
+</svg>
+</div><span>connected</span></div><div class="cell live ico-host" data-states="off|on|scanning|connected"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-bluetooth " data-state="off" data-x="on" fill="currentColor">
+  <!-- Bluetooth: a solid disc with the rune cut out. off · on · scanning (ripples) · connected (dot) -->
+  <defs><mask id="bt-cut-31">
+    <rect width="24" height="24" fill="#fff"/>
+    <path d="M8.4 8.8l6.9 6.4-3.3 3V5.8l3.3 3-6.9 6.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <circle class="ripple r1" cx="12" cy="12" r="9.5"/>
+  <circle class="ripple r2" cx="12" cy="12" r="9.5"/>
+  <circle class="disc" cx="12" cy="12" r="9.5" mask="url(#bt-cut-31)"/>
   <circle class="link" cx="19.5" cy="19.5" r="3"/>
 </svg>
 </div><span>live</span></div></div></section><section><h2>wifi</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wifi " data-state="offline" data-x="s3" fill="currentColor">
@@ -641,46 +783,6 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
 </svg>
 </div><span>live</span></div></div></section><section><h2>wired</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
   <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
-  <defs><mask id="wired-cut-38">
-    <rect width="24" height="24" fill="#fff"/>
-    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-  </mask></defs>
-  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-38)"/>
-</svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
-  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
-  <defs><mask id="wired-cut-1038">
-    <rect width="24" height="24" fill="#fff"/>
-    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-  </mask></defs>
-  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-1038)"/>
-</svg>
-</div><span>down</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="up" data-x="up" fill="currentColor">
-  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
-  <defs><mask id="wired-cut-39">
-    <rect width="24" height="24" fill="#fff"/>
-    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-  </mask></defs>
-  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-39)"/>
-</svg>
-</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="up" data-x="up" fill="currentColor">
-  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
-  <defs><mask id="wired-cut-1039">
-    <rect width="24" height="24" fill="#fff"/>
-    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
-  </mask></defs>
-  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-1039)"/>
-</svg>
-</div><span>up</span></div><div class="cell live ico-host" data-states="down|up"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
-  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
   <defs><mask id="wired-cut-40">
     <rect width="24" height="24" fill="#fff"/>
     <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
@@ -689,11 +791,52 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
   </mask></defs>
   <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-40)"/>
 </svg>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
+  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
+  <defs><mask id="wired-cut-1040">
+    <rect width="24" height="24" fill="#fff"/>
+    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+  </mask></defs>
+  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-1040)"/>
+</svg>
+</div><span>down</span></div><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="up" data-x="up" fill="currentColor">
+  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
+  <defs><mask id="wired-cut-41">
+    <rect width="24" height="24" fill="#fff"/>
+    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+  </mask></defs>
+  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-41)"/>
+</svg>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="up" data-x="up" fill="currentColor">
+  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
+  <defs><mask id="wired-cut-1041">
+    <rect width="24" height="24" fill="#fff"/>
+    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+  </mask></defs>
+  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-1041)"/>
+</svg>
+</div><span>up</span></div><div class="cell live ico-host" data-states="down|up"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-wired " data-state="down" data-x="up" fill="currentColor">
+  <!-- wired network: a solid plug with its pins cut out. up · down (dimmed) -->
+  <defs><mask id="wired-cut-42">
+    <rect width="24" height="24" fill="#fff"/>
+    <rect x="7.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="11" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+    <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
+  </mask></defs>
+  <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-42)"/>
+</svg>
 </div><span>live</span></div></div></section>
 <script>
 for (const c of document.querySelectorAll('.live')) {
   const states = c.dataset.states.split('|'); let i = 0; const svg = c.querySelector('svg');
   setInterval(() => { i = (i + 1) % states.length; const [s, ...x] = states[i].split(' ');
-    svg.dataset.state = s; svg.classList.toggle('playing', x.includes('playing')); }, 1600);
+    svg.dataset.state = s; svg.classList.toggle('playing', x.includes('playing'));
+    const l = x.find(e => e.startsWith('lvl=')); if (l) svg.style.setProperty('--lvl', l.slice(4)); }, 1600);
 }
 </script>

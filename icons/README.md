@@ -15,7 +15,7 @@ mask/clip ids a unique suffix per copy.
 | mic | idle · recording · transcribing |
 | terminal | idle · busy |
 | sidebar | open · hidden · none |
-| volume | muted · low · mid · high (+ class `playing`) |
+| volume | muted · on · max — level as CSS var `--lvl` (0…1): the fan fills outward; at max a wave pulses through it (+ class `playing`) |
 | bluetooth | off · on · scanning · connected |
 | wifi | offline · s0 · s1 · s2 · s3 · s4 · connecting |
 | wired | down · up |
