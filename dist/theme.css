@@ -36,6 +36,18 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
+  --text-xs: 11px;
+  --text-xs--line-height: 1.5;
+  --text-sm: 12px;
+  --text-sm--line-height: 1.5;
+  --text-base: 13px;
+  --text-base--line-height: 1.5;
+  --text-lg: 15px;
+  --text-lg--line-height: 1.5;
+  --text-xl: 18px;
+  --text-xl--line-height: 1.5;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 1.5;
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
@@ -46,6 +58,9 @@
   --text-tab: 12px;
   --text-menu: 12px;
   --text-bar: 13px;
+  --spacing-icon: 16px;
+  --spacing-icon-sm: 14px;
+  --icon-stroke: 1.75;
   --radius-window: 0px;
   --radius-menu: 8px;
   --radius-tab: 6px;

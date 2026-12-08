@@ -80,3 +80,18 @@ warn        = "#e3b341"
 bad         = "#e06c75"
 info        = "#7aa2f7"
 destructive = "#8c2f39"
+
+# One type scale for every app (Tailwind text-xs ... text-2xl). Compact, desktop-sized; line height is 1.5 throughout.
+[type]
+xs   = 11
+sm   = 12
+base = 13
+lg   = 15
+xl   = 18
+2xl  = 22
+
+# Icons: Lucide only. One default size and stroke so an icon looks the same in every app.
+[icon]
+size    = 16
+size_sm = 14
+stroke  = 1.75

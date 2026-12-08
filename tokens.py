@@ -75,6 +75,8 @@ def theme_css():
     lines += [f"  {k}: {v};" for k, v in color_vars(t)]
     f, lay, tabs = t["font"], t["layout"], t["tabs"]
     r = lay["control_radius"]
+    for k, px in t["type"].items():
+        lines += [f"  --text-{k}: {px}px;", f"  --text-{k}--line-height: 1.5;"]
     lines += [
         f"  --radius-sm: {r}px;",
         f"  --radius-md: {r}px;",
@@ -86,6 +88,9 @@ def theme_css():
         f"  --text-tab: {f['size_tab']}px;",
         f"  --text-menu: {f['size_menu']}px;",
         f"  --text-bar: {f['size_bar']}px;",
+        f"  --spacing-icon: {t['icon']['size']}px;",
+        f"  --spacing-icon-sm: {t['icon']['size_sm']}px;",
+        f"  --icon-stroke: {t['icon']['stroke']};",
         f"  --radius-window: {lay['window_radius']}px;",
         f"  --radius-menu: {lay['menu_radius']}px;",
         f"  --radius-tab: {tabs['radius']}px;",
