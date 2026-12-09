@@ -1,4 +1,9 @@
 # Theme: Oasis. Teal and sand palette inspired by coastal dashboards. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+# dark or light: what apps that follow the system (Claude Desktop "System", Chrome, GTK) are told, and
+# which cursor is used. Edit to override.
+[meta]
+scheme = "light"
+
 [color]
 desktop      = "#f3fbfc"
 bar          = "#deebed"

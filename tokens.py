@@ -181,7 +181,9 @@ def theme_css():
     ]
     for name in list_themes()[1:]:
         lines += ["", f':root[data-theme="{name}"] {{']
-        if is_light(load_tokens(name)["color"]["desktop"]):
+        t = load_tokens(name)
+        tag = str(t.get("meta", {}).get("scheme", "")).lower()  # a theme's own dark/light tag wins
+        if tag == "light" or (tag != "dark" and is_light(t["color"]["desktop"])):
             lines.append("  color-scheme: light;")
         lines += [f"  {k}: {v};" for k, v in color_vars(load_tokens(name))]
         lines.append("}")

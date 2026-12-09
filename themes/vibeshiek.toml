@@ -1,6 +1,11 @@
 # Theme: Vibeshiek. Dark green-black with neon green borders and accents. From the portfolio's original "vibelord"
 # palette (src/lib/palettes.json, Aug 2025: dark cards hsl(120 20% 10%), primary hsl(120 100% 50%), accent
 # hsl(135 100% 50%)), extended to a full dark desktop; overrides what differs from tokens.toml.
+# dark or light: what apps that follow the system (Claude Desktop "System", Chrome, GTK) are told, and
+# which cursor is used. Edit to override.
+[meta]
+scheme = "dark"
+
 [color]
 desktop      = "#0a100a"
 bar          = "#0e150e"

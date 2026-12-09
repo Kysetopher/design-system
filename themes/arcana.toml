@@ -1,4 +1,9 @@
 # Theme: Arcana. Tarot-inspired indigo and amethyst with burnished gold details. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+# dark or light: what apps that follow the system (Claude Desktop "System", Chrome, GTK) are told, and
+# which cursor is used. Edit to override.
+[meta]
+scheme = "dark"
+
 [color]
 desktop      = "#38334c"
 bar          = "#2e2640"

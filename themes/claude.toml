@@ -1,5 +1,10 @@
 # Theme: Claude (was Ember). Claude's look: ivory background, warm near-black text, coral accent (#d97757).
 # Started as Ember (ported from the bullshit-for-the-masses app); overrides what differs from tokens.toml.
+# dark or light: what apps that follow the system (Claude Desktop "System", Chrome, GTK) are told, and
+# which cursor is used. Edit to override.
+[meta]
+scheme = "light"
+
 [color]
 desktop      = "#faf9f5"
 bar          = "#edded4"

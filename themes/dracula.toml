@@ -1,4 +1,9 @@
 # Theme: Dracula. Overrides only what differs from tokens.toml (the default, `mono`).
+# dark or light: what apps that follow the system (Claude Desktop "System", Chrome, GTK) are told, and
+# which cursor is used. Edit to override.
+[meta]
+scheme = "dark"
+
 [color]
 desktop      = "#191a21"
 bar          = "#21222c"
