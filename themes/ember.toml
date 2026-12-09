@@ -1,0 +1,25 @@
+# Theme: Ember. Warm terracotta base with coastal teal highlights. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#fcf9f8"
+bar          = "#edded4"
+surface      = "#faf6f5"
+surface_dim  = "#fbf8f6"
+hover        = "#faebdc"
+pressed      = "#f4e6dc"
+border       = "#efe2dc"
+focus        = "#dc947c"
+text         = "#42251a"
+text_muted   = "#724c3b"
+text_dim     = "#94776a"
+selection    = "#faebdc"
+handle       = "#b0978c"
+brand        = "#c9451d"
+brand_text   = "#fff6eb"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#df4c20"
+c2           = "#1e9ac8"
+c3           = "#f99e2f"
+c4           = "#d8314d"
+c5           = "#2bab85"

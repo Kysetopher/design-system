@@ -1,0 +1,25 @@
+# Theme: Lunar Bloom. Moonlit neutrals balanced with violet shadows and peach transit glows. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#cfd7dd"
+bar          = "#bec8d0"
+surface      = "#dbe1e6"
+surface_dim  = "#d5dce2"
+hover        = "#493d71"
+pressed      = "#685a8b"
+border       = "#8678a5"
+focus        = "#bb9a80"
+text         = "#241532"
+text_muted   = "#584b6c"
+text_dim     = "#766e88"
+selection    = "#493d71"
+handle       = "#6f6288"
+brand        = "#f0bc5c"
+brand_text   = "#2a183a"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#f0bc5c"
+c2           = "#ae618b"
+c3           = "#493d71"
+c4           = "#509b9b"
+c5           = "#92a1b5"

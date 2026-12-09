@@ -39,7 +39,7 @@ def load_tokens(theme=None):
     if theme != DEFAULT_THEME:
         with open(os.path.join(THEMES_DIR, f"{theme}.toml"), "rb") as f:
             for section, values in tomllib.load(f).items():
-                tokens[section].update(values)
+                tokens.setdefault(section, {}).update(values)
     return tokens
 
 
@@ -64,10 +64,21 @@ def color_vars(t):
     kebab = lambda s: s.replace("_", "-")
     out = [(f"--color-{kebab(k)}", val) for k, val in t["color"].items()]
     out += [(f"--color-{kebab(k)}", t["color"][ref]) for k, ref in t["semantic"].items()]
+    # A theme may bring its own accent: `brand` (+ `brand_text` on top of it) becomes --color-primary. Without it primary is the text colour (monochrome).
+    c = t["color"]
+    out += [("--color-primary", c.get("brand", c["text"])), ("--color-primary-foreground", c.get("brand_text", c["desktop"]))]
     out += [(f"--color-{kebab(k)}", val) for k, val in t["status"].items()]
     # Chart ramp: five steps from text towards the background, so charts stay monochrome in every theme.
-    out += [(f"--color-chart-{i}", f"color-mix(in srgb, var(--color-text) {p}%, var(--color-desktop))") for i, p in enumerate((90, 68, 50, 36, 24), 1)]
-    return out
+    # A theme may give its own series hues with a [chart] table (c1..c5).
+    ch = t.get("chart", {})
+    out += [(f"--color-chart-{i}", ch.get(f"c{i}") or f"color-mix(in srgb, var(--color-text) {p}%, var(--color-desktop))") for i, p in enumerate((90, 68, 50, 36, 24), 1)]
+    return list(dict(out).items())
+
+
+def is_light(hexv):
+    h = hexv.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 140
 
 
 def theme_css():
@@ -103,7 +114,7 @@ def theme_css():
     ]
     for name in list_themes()[1:]:
         lines += ["", f':root[data-theme="{name}"] {{']
-        if name == "light":
+        if is_light(load_tokens(name)["color"]["desktop"]):
             lines.append("  color-scheme: light;")
         lines += [f"  {k}: {v};" for k, v in color_vars(load_tokens(name))]
         lines.append("}")

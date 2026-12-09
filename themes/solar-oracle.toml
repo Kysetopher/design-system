@@ -1,0 +1,25 @@
+# Theme: Solar Oracle. Esoteric sunrise palette with ceremonial saffron and temple blues. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#f8f5ed"
+bar          = "#bbcfd3"
+surface      = "#fbfaf4"
+surface_dim  = "#faf8f0"
+hover        = "#69a6b0"
+pressed      = "#7ca7af"
+border       = "#8fa8ae"
+focus        = "#bcb05a"
+text         = "#194161"
+text_muted   = "#3e596f"
+text_dim     = "#6c808e"
+selection    = "#69a6b0"
+handle       = "#66808e"
+brand        = "#eab806"
+brand_text   = "#122c49"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#eab806"
+c2           = "#194161"
+c3           = "#69a6b0"
+c4           = "#d086aa"
+c5           = "#928868"

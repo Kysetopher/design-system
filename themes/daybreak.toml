@@ -1,0 +1,25 @@
+# Theme: Daybreak. Bright neutral theme with crisp indigo highlights. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#ffffff"
+bar          = "#f1f5f9"
+surface      = "#ffffff"
+surface_dim  = "#ffffff"
+hover        = "#f1f5f9"
+pressed      = "#eaeef4"
+border       = "#e2e8f0"
+focus        = "#727884"
+text         = "#020817"
+text_muted   = "#64748b"
+text_dim     = "#8b97a8"
+selection    = "#f1f5f9"
+handle       = "#a3aebe"
+brand        = "#0f172a"
+brand_text   = "#f8fafc"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#3b61de"
+c2           = "#22aec3"
+c3           = "#fbc123"
+c4           = "#e55274"
+c5           = "#29bc86"

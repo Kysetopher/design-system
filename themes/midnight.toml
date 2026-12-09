@@ -1,0 +1,25 @@
+# Theme: Midnight. High-contrast dark mode with electric cyan accents. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#131620"
+bar          = "#272b35"
+surface      = "#1c202b"
+surface_dim  = "#181b26"
+hover        = "#333948"
+pressed      = "#333948"
+border       = "#333947"
+focus        = "#387c9e"
+text         = "#f1f5f9"
+text_muted   = "#a9b5c6"
+text_dim     = "#848d9c"
+selection    = "#333948"
+handle       = "#6e7786"
+brand        = "#3db8f5"
+brand_text   = "#0f172a"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#55c6f6"
+c2           = "#2cdda2"
+c3           = "#fbc037"
+c4           = "#e85e9a"
+c5           = "#9a74e7"

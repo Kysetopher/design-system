@@ -1,0 +1,25 @@
+# Theme: Saturnine. Ringed-planet dusk with disciplined graphite and antique brass accents. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#1a1e23"
+bar          = "#383c43"
+surface      = "#23272e"
+surface_dim  = "#1e2228"
+hover        = "#206d79"
+pressed      = "#315a63"
+border       = "#42474d"
+focus        = "#90802f"
+text         = "#e0dbd2"
+text_muted   = "#b3ac9e"
+text_dim     = "#8d887f"
+selection    = "#206d79"
+handle       = "#7a7a76"
+brand        = "#dfb911"
+brand_text   = "#1a1d23"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#dfb911"
+c2           = "#206d79"
+c3           = "#cf81a4"
+c4           = "#81a3bb"
+c5           = "#568f88"

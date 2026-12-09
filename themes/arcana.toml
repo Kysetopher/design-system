@@ -1,0 +1,25 @@
+# Theme: Arcana. Tarot-inspired indigo and amethyst with burnished gold details. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#38334c"
+bar          = "#2e2640"
+surface      = "#1d182f"
+surface_dim  = "#2a263e"
+hover        = "#41315e"
+pressed      = "#5c4233"
+border       = "#785408"
+focus        = "#b68828"
+text         = "#ede4d4"
+text_muted   = "#bbb1c8"
+text_dim     = "#9a92a9"
+selection    = "#41315e"
+handle       = "#9a8268"
+brand        = "#f3bd49"
+brand_text   = "#1a122b"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#f3bd49"
+c2           = "#217d97"
+c3           = "#b96e91"
+c4           = "#8a64c4"
+c5           = "#41a497"

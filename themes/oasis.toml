@@ -1,0 +1,25 @@
+# Theme: Oasis. Teal and sand palette inspired by coastal dashboards. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+[color]
+desktop      = "#f3fbfc"
+bar          = "#deebed"
+surface      = "#f7fcfd"
+surface_dim  = "#f5fcfc"
+hover        = "#fae8b8"
+pressed      = "#e2e4cd"
+border       = "#cadfe2"
+focus        = "#76bbc6"
+text         = "#1b3036"
+text_muted   = "#49676f"
+text_dim     = "#748c92"
+selection    = "#fae8b8"
+handle       = "#8aa3a8"
+brand        = "#2397a9"
+brand_text   = "#ebfdff"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#27aabe"
+c2           = "#34b286"
+c3           = "#efbc2e"
+c4           = "#e76a4b"
+c5           = "#3ea2e0"
