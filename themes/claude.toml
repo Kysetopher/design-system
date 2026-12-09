@@ -1,6 +1,7 @@
-# Theme: Ember. Warm terracotta base with coastal teal highlights. Ported from the bullshit-for-the-masses app; overrides what differs from tokens.toml.
+# Theme: Claude (was Ember). Claude's look: ivory background, warm near-black text, coral accent (#d97757).
+# Started as Ember (ported from the bullshit-for-the-masses app); overrides what differs from tokens.toml.
 [color]
-desktop      = "#fcf9f8"
+desktop      = "#faf9f5"
 bar          = "#edded4"
 surface      = "#faf6f5"
 surface_dim  = "#fbf8f6"
@@ -8,13 +9,13 @@ hover        = "#faebdc"
 pressed      = "#f4e6dc"
 border       = "#efe2dc"
 focus        = "#dc947c"
-text         = "#42251a"
-text_muted   = "#724c3b"
-text_dim     = "#94776a"
+text         = "#3d3929"
+text_muted   = "#6b6559"
+text_dim     = "#968f83"
 selection    = "#faebdc"
 handle       = "#b0978c"
-brand        = "#c9451d"
-brand_text   = "#fff6eb"
+brand        = "#d97757"
+brand_text   = "#ffffff"
 
 # Chart series colours (hues); the default theme keeps a monochrome ramp.
 [chart]
