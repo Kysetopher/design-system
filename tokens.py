@@ -17,6 +17,8 @@ DEFAULT_THEME = "mono"  # = tokens.toml as written
 THEMES_DIR = os.path.join(HERE, "themes")
 # The system-wide choice: one word, written by `ui-theme`. UI_THEME overrides it (testing).
 THEME_FILE = os.path.expanduser("~/.config/ui/theme")
+# Personal colour edits per theme: [<theme>.color] / [<theme>.status] tables, written by `ui-theme set-color` (the settings app).
+OVERRIDES_FILE = os.path.expanduser("~/.config/ui/theme-overrides.toml")
 
 
 def list_themes():
@@ -31,8 +33,67 @@ def active_theme():
     return name if name in list_themes() else DEFAULT_THEME
 
 
+# Colours a person may edit: id -> (label, group). `color.*` and `status.*` are the sections of tokens.toml.
+EDITABLE = {
+    "color.desktop": ("Window background", "Surfaces"),
+    "color.bar": ("Bar and menus", "Surfaces"),
+    "color.surface": ("Window surface", "Surfaces"),
+    "color.surface_dim": ("Dimmed surface", "Surfaces"),
+    "color.hover": ("Hover", "Surfaces"),
+    "color.pressed": ("Pressed", "Surfaces"),
+    "color.selection": ("Selection", "Surfaces"),
+    "color.border": ("Borders", "Lines"),
+    "color.focus": ("Focus border", "Lines"),
+    "color.handle": ("Resize handle", "Lines"),
+    "color.text": ("Text", "Text"),
+    "color.text_muted": ("Muted text", "Text"),
+    "color.text_dim": ("Dim text", "Text"),
+    "color.brand": ("Accent", "Accent"),
+    "color.brand_text": ("Text on accent", "Accent"),
+    "status.good": ("Good", "Status"),
+    "status.warn": ("Warning", "Status"),
+    "status.bad": ("Bad", "Status"),
+    "status.info": ("Info", "Status"),
+}
+
+
+def load_overrides(theme=None):
+    """Personal edits for one theme (None = the active one): {"color.surface": "#112233", ...}."""
+    theme = theme or active_theme()
+    try:
+        with open(OVERRIDES_FILE, "rb") as f:
+            data = tomllib.load(f).get(theme, {})
+    except (FileNotFoundError, tomllib.TOMLDecodeError):
+        return {}
+    return {f"{sec}.{k}": v for sec, vals in data.items() for k, v in vals.items() if f"{sec}.{k}" in EDITABLE}
+
+
+def save_overrides(theme, edits):
+    """Replace one theme's personal edits; other themes' are kept."""
+    try:
+        with open(OVERRIDES_FILE, "rb") as f:
+            data = tomllib.load(f)
+    except (FileNotFoundError, tomllib.TOMLDecodeError):
+        data = {}
+    tables = {}
+    for key, val in edits.items():
+        sec, k = key.split(".", 1)
+        tables.setdefault(sec, {})[k] = val
+    if tables:
+        data[theme] = tables
+    else:
+        data.pop(theme, None)
+    lines = ["# Personal colour edits per theme. Written by `ui-theme set-color` / the settings app; safe to edit."]
+    for name in sorted(data):
+        for sec in sorted(data[name]):
+            lines += ["", f"[{name}.{sec}]"] + [f'{k} = "{v}"' for k, v in sorted(data[name][sec].items())]
+    with open(OVERRIDES_FILE, "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def load_tokens(theme=None):
-    """tokens.toml, with the theme's overrides merged in (None = the active system theme)."""
+    """tokens.toml, with the theme's overrides merged in (None = the active system theme, plus the person's own edits to it)."""
+    personal = theme is None
     theme = theme or active_theme()
     with open(TOKENS, "rb") as f:
         tokens = tomllib.load(f)
@@ -40,6 +101,10 @@ def load_tokens(theme=None):
         with open(os.path.join(THEMES_DIR, f"{theme}.toml"), "rb") as f:
             for section, values in tomllib.load(f).items():
                 tokens.setdefault(section, {}).update(values)
+    if personal:
+        for key, val in load_overrides(theme).items():
+            sec, k = key.split(".", 1)
+            tokens.setdefault(sec, {})[k] = val
     return tokens
 
 
@@ -63,10 +128,12 @@ def color_vars(t):
     """Every colour custom property for one theme: base, semantic aliases, status."""
     kebab = lambda s: s.replace("_", "-")
     out = [(f"--color-{kebab(k)}", val) for k, val in t["color"].items()]
-    out += [(f"--color-{kebab(k)}", t["color"][ref]) for k, ref in t["semantic"].items()]
+    # Aliases reference the base colours (var()), so editing a base colour at runtime carries through to every alias.
+    out += [(f"--color-{kebab(k)}", f"var(--color-{kebab(ref)})") for k, ref in t["semantic"].items() if kebab(k) != kebab(ref)]
     # A theme may bring its own accent: `brand` (+ `brand_text` on top of it) becomes --color-primary. Without it primary is the text colour (monochrome).
     c = t["color"]
-    out += [("--color-primary", c.get("brand", c["text"])), ("--color-primary-foreground", c.get("brand_text", c["desktop"]))]
+    out += [("--color-brand", c.get("brand", "var(--color-text)")), ("--color-brand-text", c.get("brand_text", "var(--color-desktop)"))]
+    out += [("--color-primary", "var(--color-brand)"), ("--color-primary-foreground", "var(--color-brand-text)")]
     out += [(f"--color-{kebab(k)}", val) for k, val in t["status"].items()]
     # Chart ramp: five steps from text towards the background, so charts stay monochrome in every theme.
     # A theme may give its own series hues with a [chart] table (c1..c5).
