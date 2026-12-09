@@ -665,3 +665,49 @@
   --color-chart-4: color-mix(in srgb, var(--color-text) 36%, var(--color-desktop));
   --color-chart-5: color-mix(in srgb, var(--color-text) 24%, var(--color-desktop));
 }
+
+:root[data-theme="vibeshiek"] {
+  color-scheme: light;
+  --color-desktop: #ece3d5;
+  --color-bar: #ded3c4;
+  --color-surface: #f4efe6;
+  --color-surface-dim: #f0e9dd;
+  --color-hover: #e6ddd1;
+  --color-pressed: #d3c8bb;
+  --color-border: #cfc3b4;
+  --color-focus: #7a6552;
+  --color-text: #4b3b30;
+  --color-text-muted: #7a6a5c;
+  --color-text-dim: #9c8e81;
+  --color-selection: #e8b0b9;
+  --color-handle: #9c8b7c;
+  --color-brand: #5c4b3d;
+  --color-brand-text: #f4efe6;
+  --color-background: var(--color-desktop);
+  --color-foreground: var(--color-text);
+  --color-muted: var(--color-bar);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-card: var(--color-surface-dim);
+  --color-card-foreground: var(--color-text);
+  --color-secondary: var(--color-surface);
+  --color-secondary-foreground: var(--color-text);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-text);
+  --color-accent: var(--color-hover);
+  --color-accent-foreground: var(--color-text);
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: var(--color-brand-text);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-focus);
+  --color-destructive-foreground: var(--color-text);
+  --color-good: #4ade80;
+  --color-warn: #e3b341;
+  --color-bad: #e06c75;
+  --color-info: #7aa2f7;
+  --color-destructive: #8c2f39;
+  --color-chart-1: #a58b73;
+  --color-chart-2: #e8b0b9;
+  --color-chart-3: #b2d1c2;
+  --color-chart-4: #c6d9e7;
+  --color-chart-5: #d1b994;
+}

@@ -1,0 +1,26 @@
+# Theme: Vibeshiek. Warm sand and parchment with dusty rose, sky and sage accents. Ported from the portfolio
+# (src/lib/records/palettes.json, HSL → hex); overrides what differs from tokens.toml.
+[color]
+desktop      = "#ece3d5"
+bar          = "#ded3c4"
+surface      = "#f4efe6"
+surface_dim  = "#f0e9dd"
+hover        = "#e6ddd1"
+pressed      = "#d3c8bb"
+border       = "#cfc3b4"
+focus        = "#7a6552"
+text         = "#4b3b30"
+text_muted   = "#7a6a5c"
+text_dim     = "#9c8e81"
+selection    = "#e8b0b9"
+handle       = "#9c8b7c"
+brand        = "#5c4b3d"
+brand_text   = "#f4efe6"
+
+# Chart series colours (hues); the default theme keeps a monochrome ramp.
+[chart]
+c1           = "#a58b73"
+c2           = "#e8b0b9"
+c3           = "#b2d1c2"
+c4           = "#c6d9e7"
+c5           = "#d1b994"
