@@ -65,6 +65,8 @@ def color_vars(t):
     out = [(f"--color-{kebab(k)}", val) for k, val in t["color"].items()]
     out += [(f"--color-{kebab(k)}", t["color"][ref]) for k, ref in t["semantic"].items()]
     out += [(f"--color-{kebab(k)}", val) for k, val in t["status"].items()]
+    # Chart ramp: five steps from text towards the background, so charts stay monochrome in every theme.
+    out += [(f"--color-chart-{i}", f"color-mix(in srgb, var(--color-text) {p}%, var(--color-desktop))") for i, p in enumerate((90, 68, 50, 36, 24), 1)]
     return out
 
 

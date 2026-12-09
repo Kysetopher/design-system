@@ -36,6 +36,11 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
+  --color-chart-1: color-mix(in srgb, var(--color-text) 90%, var(--color-desktop));
+  --color-chart-2: color-mix(in srgb, var(--color-text) 68%, var(--color-desktop));
+  --color-chart-3: color-mix(in srgb, var(--color-text) 50%, var(--color-desktop));
+  --color-chart-4: color-mix(in srgb, var(--color-text) 36%, var(--color-desktop));
+  --color-chart-5: color-mix(in srgb, var(--color-text) 24%, var(--color-desktop));
   --text-xs: 11px;
   --text-xs--line-height: 1.5;
   --text-sm: 12px;
@@ -55,9 +60,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "DejaVu Sans Mono", ui-monospace, monospace;
   --font-icons: "lucide";
-  --text-tab: 12px;
-  --text-menu: 12px;
-  --text-bar: 13px;
+  --text-tab: 9px;
+  --text-menu: 9px;
+  --text-bar: 10px;
   --spacing-icon: 16px;
   --spacing-icon-sm: 14px;
   --icon-stroke: 1.75;
@@ -106,6 +111,11 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
+  --color-chart-1: color-mix(in srgb, var(--color-text) 90%, var(--color-desktop));
+  --color-chart-2: color-mix(in srgb, var(--color-text) 68%, var(--color-desktop));
+  --color-chart-3: color-mix(in srgb, var(--color-text) 50%, var(--color-desktop));
+  --color-chart-4: color-mix(in srgb, var(--color-text) 36%, var(--color-desktop));
+  --color-chart-5: color-mix(in srgb, var(--color-text) 24%, var(--color-desktop));
 }
 
 :root[data-theme="dracula"] {
@@ -145,6 +155,11 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
+  --color-chart-1: color-mix(in srgb, var(--color-text) 90%, var(--color-desktop));
+  --color-chart-2: color-mix(in srgb, var(--color-text) 68%, var(--color-desktop));
+  --color-chart-3: color-mix(in srgb, var(--color-text) 50%, var(--color-desktop));
+  --color-chart-4: color-mix(in srgb, var(--color-text) 36%, var(--color-desktop));
+  --color-chart-5: color-mix(in srgb, var(--color-text) 24%, var(--color-desktop));
 }
 
 :root[data-theme="light"] {
@@ -185,6 +200,11 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
+  --color-chart-1: color-mix(in srgb, var(--color-text) 90%, var(--color-desktop));
+  --color-chart-2: color-mix(in srgb, var(--color-text) 68%, var(--color-desktop));
+  --color-chart-3: color-mix(in srgb, var(--color-text) 50%, var(--color-desktop));
+  --color-chart-4: color-mix(in srgb, var(--color-text) 36%, var(--color-desktop));
+  --color-chart-5: color-mix(in srgb, var(--color-text) 24%, var(--color-desktop));
 }
 
 :root[data-theme="nord"] {
@@ -224,6 +244,11 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
+  --color-chart-1: color-mix(in srgb, var(--color-text) 90%, var(--color-desktop));
+  --color-chart-2: color-mix(in srgb, var(--color-text) 68%, var(--color-desktop));
+  --color-chart-3: color-mix(in srgb, var(--color-text) 50%, var(--color-desktop));
+  --color-chart-4: color-mix(in srgb, var(--color-text) 36%, var(--color-desktop));
+  --color-chart-5: color-mix(in srgb, var(--color-text) 24%, var(--color-desktop));
 }
 
 :root[data-theme="tokyo-night"] {
@@ -263,4 +288,9 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
+  --color-chart-1: color-mix(in srgb, var(--color-text) 90%, var(--color-desktop));
+  --color-chart-2: color-mix(in srgb, var(--color-text) 68%, var(--color-desktop));
+  --color-chart-3: color-mix(in srgb, var(--color-text) 50%, var(--color-desktop));
+  --color-chart-4: color-mix(in srgb, var(--color-text) 36%, var(--color-desktop));
+  --color-chart-5: color-mix(in srgb, var(--color-text) 24%, var(--color-desktop));
 }
