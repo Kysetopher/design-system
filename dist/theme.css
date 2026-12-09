@@ -667,22 +667,21 @@
 }
 
 :root[data-theme="vibeshiek"] {
-  color-scheme: light;
-  --color-desktop: #ece3d5;
-  --color-bar: #ded3c4;
-  --color-surface: #f4efe6;
-  --color-surface-dim: #f0e9dd;
-  --color-hover: #e6ddd1;
-  --color-pressed: #d3c8bb;
-  --color-border: #cfc3b4;
-  --color-focus: #7a6552;
-  --color-text: #4b3b30;
-  --color-text-muted: #7a6a5c;
-  --color-text-dim: #9c8e81;
-  --color-selection: #e8b0b9;
-  --color-handle: #9c8b7c;
-  --color-brand: #5c4b3d;
-  --color-brand-text: #f4efe6;
+  --color-desktop: #0a100a;
+  --color-bar: #0e150e;
+  --color-surface: #141f14;
+  --color-surface-dim: #101810;
+  --color-hover: #1c311c;
+  --color-pressed: #1f411f;
+  --color-border: #00ff00;
+  --color-focus: #00ff40;
+  --color-text: #e2f3e2;
+  --color-text-muted: #a5c0a5;
+  --color-text-dim: #708f70;
+  --color-selection: #145214;
+  --color-handle: #00ff00;
+  --color-brand: #00ff00;
+  --color-brand-text: #091509;
   --color-background: var(--color-desktop);
   --color-foreground: var(--color-text);
   --color-muted: var(--color-bar);
@@ -705,9 +704,9 @@
   --color-bad: #e06c75;
   --color-info: #7aa2f7;
   --color-destructive: #8c2f39;
-  --color-chart-1: #a58b73;
-  --color-chart-2: #e8b0b9;
-  --color-chart-3: #b2d1c2;
-  --color-chart-4: #c6d9e7;
-  --color-chart-5: #d1b994;
+  --color-chart-1: #00ff00;
+  --color-chart-2: #00ff40;
+  --color-chart-3: #9966ff;
+  --color-chart-4: #00d4ff;
+  --color-chart-5: #ffff00;
 }
