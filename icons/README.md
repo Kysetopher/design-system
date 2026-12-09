@@ -19,6 +19,7 @@ mask/clip ids a unique suffix per copy.
 | bluetooth | off · on · scanning · connected |
 | wifi | offline · s0 · s1 · s2 · s3 · s4 · connecting |
 | wired | down · up |
+| power | idle (hover: the stem presses) |
 
 Preview: `python3 icons/preview.py [theme]` → `icons/preview.html` (every state + a live column cycling them).
 Reduced motion is honoured (`prefers-reduced-motion`).

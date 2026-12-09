@@ -119,6 +119,11 @@
 @keyframes ico-breathe-fan { from { opacity: .82; } to { opacity: 1; } }
 @keyframes ico-wave { 0%, 60%, 100% { transform: none; opacity: 1; } 10% { transform: scale(1.09); opacity: .55; } 22% { transform: scale(.98); opacity: 1; } }
 
+/* power: hover = the disc dims a little and the symbol's stem drops in (like pressing a switch) */
+.ico-host:hover .ico-power .disc, .ico-power:hover .disc { scale: 1.06; }
+.ico-host:hover .ico-power .stem, .ico-power:hover .stem { animation: ico-press .45s ease-out; }
+@keyframes ico-press { 40% { transform: translateY(1.6px); } }
+
 body { background:#0f0f10; color:#f4f4f5; font-family:'Inter',sans-serif; margin:32px; }
 h1 { font-size:18px; font-weight:600; margin:0 0 4px } p { color:#a1a1aa; margin:0 0 24px; font-size:13px }
 section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#a1a1aa; margin:0 0 8px }
@@ -830,6 +835,33 @@ section { margin-bottom:22px } h2 { font-size:12px; text-transform:uppercase; le
     <rect x="14.5" y="6" width="2" height="4.5" rx="1" fill="#000"/>
   </mask></defs>
   <path class="plug" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V14a2 2 0 0 1-2 2h-2v3.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5V16H7a2 2 0 0 1-2-2z" mask="url(#wired-cut-42)"/>
+</svg>
+</div><span>live</span></div></div></section><section><h2>power</h2><div class="row"><div class="cell ico-host"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-power " data-state="idle" data-x="idle" fill="currentColor">
+  <!-- power: a solid disc with the power symbol cut out. Click → power menu (power off · restart · log out) -->
+  <defs><mask id="pw-cut-43" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <rect width="24" height="24" fill="#fff"/>
+    <path class="glyph" d="M8.3 8.6a5.2 5.2 0 1 0 7.4 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+    <rect class="stem" x="11" y="5.6" width="2" height="6.4" rx="1" fill="#000"/>
+  </mask></defs>
+  <circle class="disc" cx="12" cy="12" r="10" mask="url(#pw-cut-43)"/>
+</svg>
+</div><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-power " data-state="idle" data-x="idle" fill="currentColor">
+  <!-- power: a solid disc with the power symbol cut out. Click → power menu (power off · restart · log out) -->
+  <defs><mask id="pw-cut-1043" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <rect width="24" height="24" fill="#fff"/>
+    <path class="glyph" d="M8.3 8.6a5.2 5.2 0 1 0 7.4 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+    <rect class="stem" x="11" y="5.6" width="2" height="6.4" rx="1" fill="#000"/>
+  </mask></defs>
+  <circle class="disc" cx="12" cy="12" r="10" mask="url(#pw-cut-1043)"/>
+</svg>
+</div><span>idle</span></div><div class="cell live ico-host" data-states="idle"><div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-power " data-state="idle" data-x="idle" fill="currentColor">
+  <!-- power: a solid disc with the power symbol cut out. Click → power menu (power off · restart · log out) -->
+  <defs><mask id="pw-cut-44" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <rect width="24" height="24" fill="#fff"/>
+    <path class="glyph" d="M8.3 8.6a5.2 5.2 0 1 0 7.4 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+    <rect class="stem" x="11" y="5.6" width="2" height="6.4" rx="1" fill="#000"/>
+  </mask></defs>
+  <circle class="disc" cx="12" cy="12" r="10" mask="url(#pw-cut-44)"/>
 </svg>
 </div><span>live</span></div></div></section>
 <script>

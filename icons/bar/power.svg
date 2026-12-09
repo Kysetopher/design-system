@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-power" data-state="idle" fill="currentColor">
+  <!-- power: a solid disc with the power symbol cut out. Click → power menu (power off · restart · log out) -->
+  <defs><mask id="pw-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <rect width="24" height="24" fill="#fff"/>
+    <path class="glyph" d="M8.3 8.6a5.2 5.2 0 1 0 7.4 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+    <rect class="stem" x="11" y="5.6" width="2" height="6.4" rx="1" fill="#000"/>
+  </mask></defs>
+  <circle class="disc" cx="12" cy="12" r="10" mask="url(#pw-cut)"/>
+</svg>

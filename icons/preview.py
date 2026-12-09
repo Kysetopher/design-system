@@ -16,6 +16,7 @@ STATES = {
     "bluetooth": ["off", "on", "scanning", "connected"],
     "wifi": ["offline", "s0", "s1", "s2", "s3", "s4", "connecting"],
     "wired": ["down", "up"],
+    "power": ["idle"],
 }
 
 def icon(name, state, uid):
@@ -28,7 +29,7 @@ def icon(name, state, uid):
         svg = re.sub(r'style="--lvl:[^"]*"', f'style="--lvl:{lvl}"', svg)
     svg = svg.replace('data-state="', f'data-state="{st}" data-x="', 1)
     # ids must be unique per inline copy
-    for i in ("mic-cap", "term-cut", "bt-cut", "wired-cut", "vol-lit"):
+    for i in ("mic-cap", "term-cut", "bt-cut", "wired-cut", "vol-lit", "pw-cut"):
         svg = svg.replace(f'id="{i}"', f'id="{i}-{uid}"').replace(f"url(#{i})", f"url(#{i}-{uid})")
     return svg
 
