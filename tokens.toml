@@ -20,10 +20,10 @@ handle       = "#71717a"   # resize handle between windows (on hover)
 ui         = "Inter"
 mono       = "DejaVu Sans Mono"
 icons      = "lucide"
-size_bar   = 13
-size_tab   = 12
-size_menu  = 12
-size_mono  = 11
+size_bar   = 10
+size_tab   = 9
+size_menu  = 9
+size_mono  = 8
 
 [layout]
 bar_height    = 28
