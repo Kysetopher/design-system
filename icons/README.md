@@ -19,6 +19,8 @@ mask/clip ids a unique suffix per copy.
 | bluetooth | off · on · scanning · connected |
 | wifi | offline · s0 · s1 · s2 · s3 · s4 · connecting |
 | wired | down · up |
+| record | idle · starting · recording · paused — disc → stop square, a ring ripples out while recording (OBS) |
+| pause | recording · paused — pause bars ⇄ play triangle (only shown while recording) |
 | power | idle (hover: the stem presses) |
 
 Preview: `python3 icons/preview.py [theme]` → `icons/preview.html` (every state + a live column cycling them).

@@ -71,6 +71,19 @@
 /* wired */
 .ico-wired[data-state="down"] .plug { opacity: var(--ico-dim); }
 
+/* record (OBS screen recording): idle disc → stop square while recording, with a ring rippling out; starting = breathes */
+.ico-record .core { transition: rx 260ms cubic-bezier(.2,.8,.2,1), transform 260ms cubic-bezier(.2,.8,.2,1); }
+.ico-record .halo { opacity: 0; }
+.ico-record[data-state="starting"] .core { animation: ico-breathe 0.7s ease-in-out infinite alternate; }
+.ico-record:is([data-state="recording"], [data-state="paused"]) .core { rx: 2.5px; transform: scale(.78); }
+.ico-record[data-state="recording"] .halo { animation: ico-rec-ripple 1.6s ease-out infinite; }
+
+/* pause (shown while recording): bars ⇄ play triangle */
+.ico-pause .play { opacity: 0; transform: scale(.4) rotate(-90deg); }
+.ico-pause[data-state="paused"] .bars { opacity: 0; transform: scaleY(.3); }
+.ico-pause[data-state="paused"] .play { opacity: 1; transform: none; }
+@keyframes ico-rec-ripple { from { transform: scale(.9); opacity: .55; } to { transform: scale(1.75); opacity: 0; } }
+
 @keyframes ico-turn { to { transform: rotate(360deg); } }
 @keyframes ico-breathe { from { scale: .88; } to { scale: 1.05; } }
 @keyframes ico-blink { 50% { opacity: 0; } }
@@ -116,6 +129,13 @@
 @keyframes ico-refill { from { transform: scale(.27); } }
 @keyframes ico-breathe-fan { from { opacity: .82; } to { opacity: 1; } }
 @keyframes ico-wave { 0%, 60%, 100% { transform: none; opacity: 1; } 10% { transform: scale(1.09); opacity: .55; } 22% { transform: scale(.98); opacity: 1; } }
+
+/* record: hover = the disc swells a touch (idle) / the square presses in (recording) */
+.ico-host:hover .ico-record[data-state="idle"] .core, .ico-record[data-state="idle"]:hover .core { transform: scale(1.08); }
+.ico-host:hover .ico-record[data-state="recording"] .core, .ico-record[data-state="recording"]:hover .core { transform: scale(.7); }
+.ico-host:hover .ico-pause[data-state="recording"] .b1, .ico-pause[data-state="recording"]:hover .b1 { transform: translateX(-0.8px); }
+.ico-host:hover .ico-pause[data-state="recording"] .b2, .ico-pause[data-state="recording"]:hover .b2 { transform: translateX(0.8px); }
+.ico-host:hover .ico-pause[data-state="paused"] .play, .ico-pause[data-state="paused"]:hover .play { transform: translateX(1px); }
 
 /* power: hover = the disc dims a little and the symbol's stem drops in (like pressing a switch) */
 .ico-host:hover .ico-power .disc, .ico-power:hover .disc { scale: 1.06; }

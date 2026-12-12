@@ -16,6 +16,8 @@ STATES = {
     "bluetooth": ["off", "on", "scanning", "connected"],
     "wifi": ["offline", "s0", "s1", "s2", "s3", "s4", "connecting"],
     "wired": ["down", "up"],
+    "record": ["idle", "starting", "recording", "paused"],
+    "pause": ["recording", "paused"],
     "power": ["idle"],
 }
 

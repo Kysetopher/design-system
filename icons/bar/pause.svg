@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-pause" data-state="recording" fill="currentColor">
+  <!-- recording pause/resume (shown only while recording). recording = two bars (pause) · paused = the bars give way
+       to a play triangle (resume) -->
+  <g class="bars"><rect class="b1" x="6" y="5" width="4.2" height="14" rx="1.2"/><rect class="b2" x="13.8" y="5" width="4.2" height="14" rx="1.2"/></g>
+  <path class="play" d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.2-6.4c.6-.4.6-1.4 0-1.8L9.7 4.7C9 4.2 8 4.7 8 5.6z"/>
+</svg>

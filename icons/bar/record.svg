@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-record" data-state="idle" fill="currentColor">
+  <!-- screen recording (OBS). idle = a solid disc (record) · starting = the disc breathes while OBS comes up ·
+       recording = the disc squares off into a stop button and a ring keeps rippling out · paused = the stop square, still -->
+  <circle class="halo" cx="12" cy="12" r="7"/>
+  <rect class="core" x="5" y="5" width="14" height="14" rx="7"/>
+</svg>
