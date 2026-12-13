@@ -1,0 +1,23 @@
+/* Menu row icons (icons/menu/*.svg, inlined by the menu app). Same family as the bar icons: a solid disc with the
+   symbol cut out, currentColor. Each one animates while its row is highlighted (`.row.hot`: pointer or keyboard),
+   so the motion says what the row will do. Honour reduced motion. */
+.ico { width: 1em; height: 1em; display: inline-block; overflow: visible; }
+.ico * { transform-box: view-box; transform-origin: 12px 12px; }
+.ico .disc { transition: scale 220ms cubic-bezier(.2,.8,.2,1); transform-origin: 12px 12px; }
+.hot .ico .disc { scale: 1.06; }
+
+/* restart: the circular arrow turns once */
+.hot .ico-restart .arrow { animation: mi-turn .7s cubic-bezier(.45,0,.2,1); }
+@keyframes mi-turn { to { transform: rotate(360deg); } }
+
+/* power off: the stem presses in, like a switch */
+.hot .ico-poweroff .stem { animation: mi-press .45s ease-out; }
+@keyframes mi-press { 40% { transform: translateY(1.6px); } }
+
+/* log out: the arrow steps out of the door and comes back */
+.hot .ico-logout .exit { animation: mi-step .6s cubic-bezier(.3,0,.2,1); }
+@keyframes mi-step { 45% { transform: translateX(2.4px); } 55% { transform: translateX(2.4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ico *, .hot .ico .disc { animation: none !important; transition: none !important; scale: none; }
+}

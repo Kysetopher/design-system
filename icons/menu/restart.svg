@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico ico-restart" fill="currentColor">
+  <!-- restart: a solid disc with a circular arrow cut out. Hover: the arrow turns once -->
+  <defs><mask id="mi-restart-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <rect width="24" height="24" fill="#fff"/>
+    <g class="arrow">
+      <path d="M12 6.9 A5.1 5.1 0 1 1 6.9 12" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+      <path d="M12.4 4 L12.4 9.8 L9 6.9 Z" fill="#000"/>
+    </g>
+  </mask></defs>
+  <circle class="disc" cx="12" cy="12" r="10" mask="url(#mi-restart-cut)"/>
+</svg>

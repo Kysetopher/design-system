@@ -23,5 +23,16 @@ mask/clip ids a unique suffix per copy.
 | pause | recording · paused — pause bars ⇄ play triangle (only shown while recording) |
 | power | idle (hover: the stem presses) |
 
+## Menu icons (`menu/`)
+Row icons for our drop-down menus (`ui-menu` flag `svg=NAME`; the menu app inlines `menu/NAME.svg` and `menu/icons.css`).
+Same family as the bar icons (a solid disc with the symbol cut out, `currentColor`). No states: each plays a short
+animation while its row is highlighted (`.row.hot`, pointer or keyboard), showing what the row will do.
+
+| Icon | Highlighted |
+|---|---|
+| logout | the arrow steps out of the door and back |
+| restart | the circular arrow turns once |
+| poweroff | the stem presses in (as the bar's power icon on hover) |
+
 Preview: `python3 icons/preview.py [theme]` → `icons/preview.html` (every state + a live column cycling them).
 Reduced motion is honoured (`prefers-reduced-motion`).
