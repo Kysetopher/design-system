@@ -28,3 +28,14 @@ c2           = "#194161"
 c3           = "#69a6b0"
 c4           = "#d086aa"
 c5           = "#928868"
+
+# Status colours: darker shades of the defaults, so text reaches 4.5:1 on every background of this theme.
+[status]
+good        = "#12612f"
+warn        = "#6a4f10"
+bad         = "#a0222c"
+info        = "#0c49c9"
+
+# Text on the danger button: the light surface, not the dark text colour.
+[semantic]
+destructive_foreground = "surface"

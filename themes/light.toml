@@ -18,3 +18,14 @@ text_muted   = "#52525b"
 text_dim     = "#71717a"
 selection    = "#d4d4d8"
 handle       = "#a1a1aa"
+
+# Status colours: darker shades of the defaults, so text reaches 4.5:1 on every background of this theme.
+[status]
+good        = "#16793a"
+warn        = "#846313"
+bad         = "#c82a37"
+info        = "#155bf1"
+
+# Text on the danger button: the light surface, not the dark text colour.
+[semantic]
+destructive_foreground = "surface"
