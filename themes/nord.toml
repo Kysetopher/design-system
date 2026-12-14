@@ -18,3 +18,22 @@ text_muted   = "#d8dee9"
 text_dim     = "#a3adc2"
 selection    = "#434c5e"
 handle       = "#4c566a"
+
+# Nord's own terminal palette (nordtheme.com).
+[terminal]
+c0  = "#3b4252"   # black
+c1  = "#bf616a"   # red
+c2  = "#a3be8c"   # green
+c3  = "#ebcb8b"   # yellow
+c4  = "#81a1c1"   # blue
+c5  = "#b48ead"   # magenta
+c6  = "#88c0d0"   # cyan
+c7  = "#e5e9f0"   # white
+c8  = "#4c566a"   # bright black
+c9  = "#bf616a"   # bright red
+c10 = "#a3be8c"   # bright green
+c11 = "#ebcb8b"   # bright yellow
+c12 = "#81a1c1"   # bright blue
+c13 = "#b48ead"   # bright magenta
+c14 = "#8fbcbb"   # bright cyan
+c15 = "#eceff4"   # bright white

@@ -18,3 +18,22 @@ text_muted   = "#a6adc8"
 text_dim     = "#7f849c"
 selection    = "#45475a"
 handle       = "#6c7086"
+
+# Catppuccin Mocha's own terminal palette.
+[terminal]
+c0  = "#45475a"   # black
+c1  = "#f38ba8"   # red
+c2  = "#a6e3a1"   # green
+c3  = "#f9e2af"   # yellow
+c4  = "#89b4fa"   # blue
+c5  = "#f5c2e7"   # magenta
+c6  = "#94e2d5"   # cyan
+c7  = "#bac2de"   # white
+c8  = "#585b70"   # bright black
+c9  = "#f38ba8"   # bright red
+c10 = "#a6e3a1"   # bright green
+c11 = "#f9e2af"   # bright yellow
+c12 = "#89b4fa"   # bright blue
+c13 = "#f5c2e7"   # bright magenta
+c14 = "#94e2d5"   # bright cyan
+c15 = "#a6adc8"   # bright white

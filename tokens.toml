@@ -96,3 +96,23 @@ xl   = 18
 size    = 16
 size_sm = 14
 stroke  = 1.75
+
+# Terminal colours (kitty color0..15): mono keeps them grey; only red, green and yellow carry meaning (diffs,
+# errors, warnings), muted like the status colours. Other themes derive theirs (tokens.py terminal_palette) or set [terminal].
+[terminal]
+c0  = "#39393b"   # black
+c1  = "#c9787f"   # red
+c2  = "#7fb38a"   # green
+c3  = "#c9a85a"   # yellow
+c4  = "#a8a8b0"   # blue
+c5  = "#b4b4ba"   # magenta
+c6  = "#bcbcc2"   # cyan
+c7  = "#a1a1aa"   # white
+c8  = "#8b8b94"   # bright black
+c9  = "#d6959b"   # bright red
+c10 = "#9cc6a5"   # bright green
+c11 = "#d8bd7c"   # bright yellow
+c12 = "#c0c0c6"   # bright blue
+c13 = "#c8c8ce"   # bright magenta
+c14 = "#d0d0d6"   # bright cyan
+c15 = "#f4f4f5"   # bright white

@@ -99,13 +99,79 @@ def load_tokens(theme=None):
         tokens = tomllib.load(f)
     if theme != DEFAULT_THEME:
         with open(os.path.join(THEMES_DIR, f"{theme}.toml"), "rb") as f:
-            for section, values in tomllib.load(f).items():
+            theme_data = tomllib.load(f)
+            for section, values in theme_data.items():
                 tokens.setdefault(section, {}).update(values)
+        # The terminal palette is all or nothing: a theme without its own [terminal] gets one derived from its colours
+        # (terminal_palette), never mono's greys.
+        tokens["terminal"] = theme_data.get("terminal", {})
     if personal:
         for key, val in load_overrides(theme).items():
             sec, k = key.split(".", 1)
             tokens.setdefault(sec, {})[k] = val
     return tokens
+
+
+def _rgb(h):
+    h = h.lstrip("#")
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def _hex(c):
+    return "#%02x%02x%02x" % tuple(max(0, min(255, round(x))) for x in c)
+
+
+def _lum(h):
+    c = [x / 255 for x in _rgb(h)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def _contrast(a, b):
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _mix(a, b, t):
+    A, B = _rgb(a), _rgb(b)
+    return _hex([A[i] + (B[i] - A[i]) * t for i in range(3)])
+
+
+def _readable(c, bg, toward, target=4.5):
+    """`c` moved towards `toward` (the text colour) just far enough to reach `target` contrast on `bg`."""
+    for i in range(41):
+        x = _mix(c, toward, i / 40)
+        if _contrast(x, bg) >= target:
+            return x
+    return toward
+
+
+def terminal_palette(t):
+    """The 16 ANSI colours (color0..color15) for one theme (kitty; docs: README → Terminal colours).
+    A theme's [terminal] table (c0..c15) wins; anything it leaves out is derived from the theme: red, green, yellow and
+    blue are its status colours (bad, good, warn, info), magenta and cyan are blends of those, the greys come from its
+    text colours, and every hue is nudged until it reads (4.5:1) on the terminal background (surface)."""
+    c, st = t["color"], t["status"]
+    bg, fg = c["surface"], c["text"]
+    light = _lum(bg) > _lum(fg)
+    hue = {
+        1: st["bad"], 2: st["good"], 3: st["warn"], 4: st["info"],
+        5: _mix(st["bad"], st["info"], 0.5), 6: _mix(st["good"], st["info"], 0.5),
+    }
+    pal = {}
+    for i, h in hue.items():
+        base = _readable(h, bg, fg)
+        pal[i] = base
+        # bright: lighter on dark terminals, a little deeper on light ones, still readable
+        pal[i + 8] = _readable(_mix(base, fg if not light else c["text"], 0.25 if not light else 0.15), bg, fg)
+    if light:
+        pal.update({0: fg, 8: c["text_muted"], 7: c["pressed"], 15: c["desktop"]})
+    else:
+        pal.update({0: c["pressed"], 8: c["text_dim"], 7: c["text_muted"], 15: fg})
+    for k, v in t.get("terminal", {}).items():  # a theme's own palette
+        if k.startswith("c") and k[1:].isdigit() and 0 <= int(k[1:]) <= 15:
+            pal[int(k[1:])] = v
+    return [pal[i] for i in range(16)]
 
 
 def load_vars(theme=None):
@@ -121,6 +187,8 @@ def load_vars(theme=None):
                 v[f"hl_{name}"] = f"rgba({hexv})"
                 v[f"fz_{name}"] = hexv
     v["layout_notify_icon"] = str(int(v["layout_notify_image_w"]) + int(v["layout_notify_gutter"]))
+    for i, col in enumerate(terminal_palette(load_tokens(theme))):
+        v[f"term_c{i}"] = col
     return v
 
 

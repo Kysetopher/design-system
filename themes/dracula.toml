@@ -18,3 +18,22 @@ text_muted   = "#c0c3d6"
 text_dim     = "#8e92ad"
 selection    = "#44475a"
 handle       = "#6272a4"
+
+# Dracula's own terminal palette (draculatheme.com).
+[terminal]
+c0  = "#21222c"   # black
+c1  = "#ff5555"   # red
+c2  = "#50fa7b"   # green
+c3  = "#f1fa8c"   # yellow
+c4  = "#bd93f9"   # blue
+c5  = "#ff79c6"   # magenta
+c6  = "#8be9fd"   # cyan
+c7  = "#f8f8f2"   # white
+c8  = "#6272a4"   # bright black
+c9  = "#ff6e6e"   # bright red
+c10 = "#69ff94"   # bright green
+c11 = "#ffffa5"   # bright yellow
+c12 = "#d6acff"   # bright blue
+c13 = "#ff92df"   # bright magenta
+c14 = "#a4ffff"   # bright cyan
+c15 = "#ffffff"   # bright white

@@ -24,6 +24,13 @@ Measured as contrast against `surface` (WCAG ratio), in every theme:
 - `selection`: clearly stronger than hover, **≥ hover + 0.15**, with `text` on it at **≥ 4.5**.
 A theme that misses one is shaded towards its own tint (or the text colour) until it fits.
 
+## Terminal colours
+The terminal's 16 ANSI colours (kitty `color0..15`; `ls`, `git diff`, htop, Claude Code's ANSI themes) come from
+`tokens.py terminal_palette`: a theme's `[terminal]` table (`c0..c15`) if it has one (mono: greys with muted red,
+green and yellow; dracula, nord, tokyo-night and catppuccin: their official palettes), otherwise derived from the
+theme: red/green/yellow/blue are its status colours, magenta and cyan blends of them, the greys its text colours,
+every hue nudged to 4.5:1 on `surface`. A `[terminal]` table is never inherited from mono.
+
 ## Themes (system-wide)
 `themes/<name>.toml` override colours from `tokens.toml` (the default theme, `mono`). The active theme is one word in
 `~/.config/ui/theme`, set with `ui-theme <name>` (in `~/system`), which regenerates the desktop. Web apps get every
