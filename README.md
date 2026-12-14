@@ -9,6 +9,14 @@
 
 Edit `tokens.toml`, then run `ui-build` (desktop) and `python3 tokens.py` (apps). Commit `dist/theme.css`.
 
+## Text greys: which to use
+- `text` / `foreground`: the main text.
+- `text_muted` / `muted-foreground`: **secondary text**: labels, hints, metadata (sizes, dates, counts), idle icons.
+  Apps use the shadcn name, `text-muted-foreground`.
+- `text_dim`: **inactive or unavailable**: inactive tabs and workspaces, a toggle that is off, a disabled option,
+  a placeholder, an unchanged value next to changed ones; and de-emphasised code (comments, `null`).
+  Never for ordinary secondary text.
+
 ## Themes (system-wide)
 `themes/<name>.toml` override colours from `tokens.toml` (the default theme, `mono`). The active theme is one word in
 `~/.config/ui/theme`, set with `ui-theme <name>` (in `~/system`), which regenerates the desktop. Web apps get every

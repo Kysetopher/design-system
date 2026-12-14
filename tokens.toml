@@ -11,8 +11,8 @@ pressed      = "#2f2f34"   # pressed controls
 border       = "#27272a"   # hairlines, inactive window border
 focus        = "#3f3f46"   # focused (non-tab) window border
 text         = "#f4f4f5"   # primary text
-text_muted   = "#a1a1aa"   # secondary text, idle icons
-text_dim     = "#8b8b94"   # inactive tab titles
+text_muted   = "#a1a1aa"   # secondary text, idle icons (apps: muted-foreground)
+text_dim     = "#8b8b94"   # inactive/unavailable: inactive tabs, off toggles, disabled, placeholders (README)
 selection    = "#3f3f46"
 handle       = "#71717a"   # resize handle between windows (on hover)
 
