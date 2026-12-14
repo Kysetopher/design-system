@@ -59,19 +59,13 @@ foreground             = "text"
 muted                  = "bar"
 muted_foreground       = "text_muted"
 card                   = "surface_dim"
-card_foreground        = "text"
 secondary              = "surface"
-secondary_foreground   = "text"
 popover                = "surface"
-popover_foreground     = "text"
 accent                 = "hover"
-accent_foreground      = "text"
 primary                = "text"      # monochrome: the "accent" is near-white, not a hue
 primary_foreground     = "desktop"
 border                 = "border"
-input                  = "border"
 ring                   = "focus"
-destructive_foreground = "text"
 
 # Functional status colours: muted, used only to carry meaning (never decoration).
 [status]
