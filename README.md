@@ -17,6 +17,13 @@ Edit `tokens.toml`, then run `ui-build` (desktop) and `python3 tokens.py` (apps)
   a placeholder, an unchanged value next to changed ones; and de-emphasised code (comments, `null`).
   Never for ordinary secondary text.
 
+## Hover, pressed, selection: how strong
+Measured as contrast against `surface` (WCAG ratio), in every theme:
+- `hover`: visible but quiet, **1.15–1.5**.
+- `pressed`: a step beyond hover, **≥ hover + 0.1** (at most 2.0).
+- `selection`: clearly stronger than hover, **≥ hover + 0.15**, with `text` on it at **≥ 4.5**.
+A theme that misses one is shaded towards its own tint (or the text colour) until it fits.
+
 ## Themes (system-wide)
 `themes/<name>.toml` override colours from `tokens.toml` (the default theme, `mono`). The active theme is one word in
 `~/.config/ui/theme`, set with `ui-theme <name>` (in `~/system`), which regenerates the desktop. Web apps get every
