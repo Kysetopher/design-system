@@ -173,6 +173,7 @@ def theme_css():
         f"  --icon-stroke: {t['icon']['stroke']};",
         f"  --radius-window: {lay['window_radius']}px;",
         f"  --radius-menu: {lay['menu_radius']}px;",
+        f"  --shadow-popup: {lay.get('popup_shadow', 'none')};",
         f"  --radius-tab: {tabs['radius']}px;",
         f"  --spacing-bar: {lay['bar_height']}px;",
         f"  --spacing-tab: {lay['tab_height']}px;",
