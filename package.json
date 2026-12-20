@@ -1,6 +1,7 @@
 {
   "name": "@chris/tokens",
   "version": "0.2.0",
+  "license": "MIT",
   "private": true,
   "description": "Shared design tokens (tokens.toml) for the desktop and the React/Tailwind apps",
   "exports": {

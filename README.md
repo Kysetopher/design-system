@@ -42,3 +42,7 @@ The apps pin this repo **by commit**: `"@chris/tokens": "https://github.com/Kyse
 After pushing a change: put the new commit in each app's package.json, `npm install`, commit, then refresh the app's
 Nix `npmDeps.hash` (`~/system/nixos/pkgs/<app>`; the failed build prints it) and `sudo nixos-rebuild switch`.
 `npm update` does not move a pinned tarball. Keep this repo **public**: Nix fetches the tarball without credentials.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
