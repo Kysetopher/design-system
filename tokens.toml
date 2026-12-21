@@ -58,7 +58,7 @@ background = 0.35   # window background
 muted      = 0.55   # sidebar, headers
 card       = 0.68   # cards, panels
 secondary  = 0.82   # controls, raised surfaces
-inactive_window = 0.85   # Hyprland: opacity of every window that is not focused (the focused one is solid)
+inactive_window = 1.0   # Hyprland: opacity of every window that is not focused (the focused one is solid)
 blur_size   = 6     # Hyprland: blur behind translucent windows, bars and tabs (0 = off)
 blur_passes = 2
 
