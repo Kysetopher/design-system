@@ -48,6 +48,7 @@ max_width = 220
 radius    = 6
 flare     = 6
 handle    = 5      # half-width of the grab zone between windows (px)
+inactive_alpha = 0.75   # opacity of inactive tabs (1 = solid): lower lets the wallpaper show through
 
 [motion]
 speed = 2.5   # Hyprland animation speed (lower = faster); menus never animate
