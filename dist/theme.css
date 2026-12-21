@@ -713,8 +713,8 @@
 }
 
 :root[data-glass] {
-  --color-background: color-mix(in srgb, var(--color-desktop) 55%, transparent);
-  --color-muted: color-mix(in srgb, var(--color-bar) 70%, transparent);
-  --color-card: color-mix(in srgb, var(--color-surface-dim) 82%, transparent);
-  --color-secondary: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  --color-background: color-mix(in srgb, var(--color-desktop) 35%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-bar) 55%, transparent);
+  --color-card: color-mix(in srgb, var(--color-surface-dim) 68%, transparent);
+  --color-secondary: color-mix(in srgb, var(--color-surface) 82%, transparent);
 }
