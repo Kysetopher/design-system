@@ -58,6 +58,9 @@ background = 0.55   # window background
 muted      = 0.70   # sidebar, headers
 card       = 0.82   # cards, panels
 secondary  = 0.92   # controls, raised surfaces
+inactive_window = 0.92   # Hyprland: opacity of every window that is not focused (the focused one is solid)
+blur_size   = 6     # Hyprland: blur behind translucent windows, bars and tabs (0 = off)
+blur_passes = 2
 
 [motion]
 speed = 2.5   # Hyprland animation speed (lower = faster); menus never animate
