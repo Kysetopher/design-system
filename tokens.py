@@ -256,6 +256,14 @@ def theme_css():
             lines.append("  color-scheme: light;")
         lines += [f"  {k}: {v};" for k, v in color_vars(load_tokens(name))]
         lines.append("}")
+    # glass apps (data-glass on <html>): the lower layers of the elevation ladder become translucent. Last, so it wins
+    # over the per-theme blocks (same specificity); the colours still follow each theme through var().
+    base = {"background": "desktop", "muted": "bar", "card": "surface-dim", "secondary": "surface"}
+    lines += ["", ":root[data-glass] {"]
+    for name, alpha in load_tokens(DEFAULT_THEME).get("glass", {}).items():
+        if name in base:
+            lines.append(f"  --color-{name}: color-mix(in srgb, var(--color-{base[name]}) {round(float(alpha) * 100)}%, transparent);")
+    lines.append("}")
     return "\n".join(lines) + "\n"
 
 

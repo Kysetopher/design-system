@@ -50,6 +50,15 @@ flare     = 6
 handle    = 5      # half-width of the grab zone between windows (px)
 inactive_alpha = 0.75   # opacity of inactive tabs (1 = solid): lower lets the wallpaper show through
 
+# "Glass" apps (an app that sets data-glass on <html> and has a transparent window): the elevation ladder below gets
+# see-through, the lowest layer most, so the wallpaper shows through the window background and each layer above it reads
+# as a layer of its own. Text and popovers stay solid. 1 = solid.
+[glass]
+background = 0.55   # window background
+muted      = 0.70   # sidebar, headers
+card       = 0.82   # cards, panels
+secondary  = 0.92   # controls, raised surfaces
+
 [motion]
 speed = 2.5   # Hyprland animation speed (lower = faster); menus never animate
 

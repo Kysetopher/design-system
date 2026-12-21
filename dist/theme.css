@@ -711,3 +711,10 @@
   --color-chart-4: #00d4ff;
   --color-chart-5: #ffff00;
 }
+
+:root[data-glass] {
+  --color-background: color-mix(in srgb, var(--color-desktop) 55%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-bar) 70%, transparent);
+  --color-card: color-mix(in srgb, var(--color-surface-dim) 82%, transparent);
+  --color-secondary: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
