@@ -54,10 +54,10 @@ inactive_alpha = 0.75   # opacity of inactive tabs (1 = solid): lower lets the w
 # see-through, the lowest layer most, so the wallpaper shows through the window background and each layer above it reads
 # as a layer of its own. Text and popovers stay solid. 1 = solid.
 [glass]
-background = 0.35   # window background
-muted      = 0.55   # sidebar, headers
-card       = 0.68   # cards, panels
-secondary  = 0.82   # controls, raised surfaces
+background = 0.50   # window background
+muted      = 0.65   # sidebar, headers
+card       = 0.78   # cards, panels
+secondary  = 0.90   # controls, raised surfaces
 inactive_window = 1.0   # Hyprland: opacity of every window that is not focused (the focused one is solid)
 blur_size   = 6     # Hyprland: blur behind translucent windows, bars and tabs (0 = off)
 blur_passes = 2
